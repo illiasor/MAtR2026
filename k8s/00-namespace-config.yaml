@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sunsub
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sunsub-config
+  namespace: sunsub
+data:
+  EVENTS_EXCHANGE: "sub.events"
+  JWT_ALGORITHM: "HS256"
+  ACCESS_TOKEN_TTL_MINUTES: "60"
+  REFRESH_TOKEN_TTL_DAYS: "14"
+  REDIS_URL: "redis://redis:6379/0"
+  TIMEZONE: "Europe/Kyiv"
+  NOTIFY_HOUR: "0"
+  SCHEDULER_INTERVAL_SECONDS: "15"
+  SMTP_HOST: "mailpit"
+  SMTP_PORT: "1025"
+  SMTP_USER: ""
+  SMTP_PASSWORD: ""
+  SMTP_FROM: "SunSub <no-reply@sunsub.local>"
+  SMTP_STARTTLS: "false"
+  TELEGRAM_BOT_USERNAME: "SunSubNotifyBot"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: sunsub-secrets
+  namespace: sunsub
+type: Opaque
+stringData:
+  POSTGRES_USER: "sunsub_admin"
+  POSTGRES_PASSWORD: "change_me"
+  POSTGRES_DB: "sunsub_main"
+  RABBITMQ_DEFAULT_USER: "guest"
+  RABBITMQ_DEFAULT_PASS: "guest"
+  JWT_SECRET_KEY: "change_me_to_secure_random_secret"
+  TELEGRAM_BOT_TOKEN: ""
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-initdb
+  namespace: sunsub
+data:
+  init-databases.sh: |
+    #!/bin/bash
+    set -e
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+        CREATE DATABASE sunsub_auth;
+        CREATE DATABASE sunsub_subscriptions;
+        CREATE DATABASE sunsub_sharing;
+        CREATE DATABASE sunsub_notifications;
+        GRANT ALL PRIVILEGES ON DATABASE sunsub_auth TO $POSTGRES_USER;
+        GRANT ALL PRIVILEGES ON DATABASE sunsub_subscriptions TO $POSTGRES_USER;
+        GRANT ALL PRIVILEGES ON DATABASE sunsub_sharing TO $POSTGRES_USER;
+        GRANT ALL PRIVILEGES ON DATABASE sunsub_notifications TO $POSTGRES_USER;
+    EOSQL

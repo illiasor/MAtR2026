@@ -1,0 +1,3703 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SunSub</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23285260'/%3E%3Ccircle cx='18' cy='14' r='6.5' fill='%23AB9072' stroke='%23F4EFEA' stroke-width='2'/%3E%3Cpath d='M6 24C9.5 21 13 21 16.5 24C20 27 23.5 27 27 24C29 22.2 30.5 22 32 23' stroke='%23B4D7D8' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M7 29.5C10.5 26.8 14 26.8 17.5 29.5C21 32.2 24.5 32.2 28 29.5' stroke='%23548C92' stroke-width='2.3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        
+        :root {
+            
+            --teal-deep: #285260;
+            --seafoam: #548C92;
+            --aqua-soft: #B4D7D8;
+            --alabaster: #E0D7CF;
+            --sand: #AB9072;
+
+            
+            --bg-page: #E0D7CF;
+            --bg-surface: #F4EFEA;
+            --bg-surface-alt: #EAE2DA;
+            --bg-accent-soft: #D3E8E8;
+            --bg-sand-soft: #ECE3D8;
+            --ink-primary: #1B3B46;
+            --ink-secondary: #3E606B;
+            --ink-muted: #647B82;
+            --ink-on-dark: #F4EFEA;
+
+            
+            --border-strong: #285260;
+            --border-subtle: #B7ACA1;
+            --shadow-card: 0 4px 0 #C5B9AD, 0 8px 18px rgba(27, 59, 70, 0.10);
+            --shadow-btn: 0 3px 0 #1A3943;
+            --shadow-btn-secondary: 0 3px 0 #3D696E;
+            --shadow-float: 0 6px 0 #B7ACA1, 0 14px 26px rgba(27, 59, 70, 0.14);
+
+            
+            --ok-bg: #CFE0D9;
+            --ok-ink: #214B3C;
+            --ok-border: #4B7E6B;
+            --warn-bg: #EAE0D2;
+            --warn-ink: #6B5335;
+            --warn-border: #AB9072;
+            --err-bg: #E7D2CF;
+            --err-ink: #7A3530;
+            --err-border: #A8605A;
+
+            
+            --bg-dot: #C9BEB2;
+            --bg-layer-1: #D4C8BC;
+            --bg-layer-2: #C4DCDC;
+            --bg-layer-3: #C9B197;
+            --bg-accent-line: #548C92;
+        }
+
+        [data-theme="dark"] {
+            --bg-page: #162E36;
+            --bg-surface: #1E3D47;
+            --bg-surface-alt: #254955;
+            --bg-accent-soft: #264F59;
+            --bg-sand-soft: #334346;
+            --ink-primary: #E0D7CF;
+            --ink-secondary: #B4D7D8;
+            --ink-muted: #8EB2B6;
+            --ink-on-dark: #F4EFEA;
+
+            --border-strong: #548C92;
+            --border-subtle: #315966;
+            --shadow-card: 0 4px 0 #0F2026, 0 10px 20px rgba(7, 17, 20, 0.35);
+            --shadow-btn: 0 3px 0 #0D1C21;
+            --shadow-btn-secondary: 0 3px 0 #10252C;
+            --shadow-float: 0 6px 0 #0D1C21, 0 16px 28px rgba(5, 13, 16, 0.45);
+
+            --ok-bg: #22443A;
+            --ok-ink: #B7DDD0;
+            --ok-border: #528A77;
+            --warn-bg: #3D3528;
+            --warn-ink: #E6CFAF;
+            --warn-border: #AB9072;
+            --err-bg: #462B2A;
+            --err-ink: #EBC4BF;
+            --err-border: #A8605A;
+
+            
+            --bg-dot: #1F404B;
+            --bg-layer-1: #12252C;
+            --bg-layer-2: #1C3A45;
+            --bg-layer-3: #284C56;
+            --bg-accent-line: #548C92;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--ink-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 24px 20px 64px;
+        }
+
+        .bg-scenery {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-scenery svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .bg-svg-mobile { display: none !important; }
+        @media (max-width: 768px) {
+            .bg-svg-desktop { display: none !important; }
+            .bg-svg-mobile { display: block !important; }
+        }
+
+        
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 14px 22px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 26px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--teal-deep);
+            border: 2px solid var(--border-strong);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 3px 0 #163039;
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            line-height: 1.1;
+        }
+
+        .brand p {
+            font-size: 13px;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            .topbar {
+                padding: 12px 14px;
+                gap: 10px;
+                flex-wrap: nowrap;
+            }
+            .brand { gap: 10px; min-width: 0; }
+            .brand p { display: none; }
+            .user-pill { display: none !important; }
+            .topbar-actions { gap: 6px; flex-wrap: nowrap; }
+        }
+
+        .auth-gate {
+            max-width: 460px;
+            margin: 18px auto 0;
+        }
+        .auth-switch {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1.5px solid var(--border-subtle);
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink-secondary);
+        }
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--teal-deep);
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        [data-theme="dark"] .link-btn {
+            color: var(--aqua-soft);
+        }
+
+        .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-accent-soft);
+            border: 1.5px solid var(--seafoam);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .role-tag {
+            background: var(--sand);
+            color: #FFFDF9;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 20px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--border-strong);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+            text-decoration: none;
+        }
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: none !important;
+        }
+        .btn-primary {
+            background: var(--teal-deep);
+            color: var(--ink-on-dark);
+            box-shadow: var(--shadow-btn);
+        }
+        .btn-primary:hover { background: #214551; }
+
+        .btn-secondary {
+            background: var(--seafoam);
+            color: #FFFFFF;
+            border-color: #3D696E;
+            box-shadow: var(--shadow-btn-secondary);
+        }
+        .btn-secondary:hover { background: #487B81; }
+
+        .btn-sand {
+            background: var(--sand);
+            color: #FFFFFF;
+            border-color: #7D674E;
+            box-shadow: 0 3px 0 #7D674E;
+        }
+        .btn-sand:hover { background: #9B8063; }
+
+        .btn-outline {
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            border: 1.5px solid var(--border-subtle);
+            box-shadow: 0 2px 0 var(--border-subtle);
+        }
+        .btn-outline:hover {
+            background: var(--bg-surface-alt);
+            border-color: var(--seafoam);
+        }
+
+        .btn-danger {
+            background: var(--err-bg);
+            color: var(--err-ink);
+            border: 1.5px solid var(--err-border);
+            box-shadow: 0 2px 0 var(--err-border);
+        }
+        .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+
+        
+        .hero-strip {
+            position: relative;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 22px 26px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            overflow: visible;
+        }
+
+        .hero-text h2 { font-size: 22px; margin-bottom: 6px; }
+        .hero-text p { color: var(--ink-secondary); font-size: 14px; max-width: 640px; }
+
+        .hero-illustration {
+            flex-shrink: 0;
+            margin-top: -12px;
+            margin-bottom: -12px;
+        }
+
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1 1 0;
+            min-width: 140px;
+            padding: 11px 16px;
+            border-radius: 13px;
+            background: var(--bg-surface-alt);
+            border: 2px solid var(--border-subtle);
+            color: var(--ink-secondary);
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--border-subtle);
+            transition: all 0.12s ease;
+            white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+            .nav-tab { flex: 1 1 45%; }
+        }
+
+        .nav-tab:hover {
+            border-color: var(--seafoam);
+            color: var(--ink-primary);
+        }
+
+        .nav-tab.active {
+            background: var(--seafoam);
+            color: #FFFFFF;
+            border-color: var(--border-strong);
+            box-shadow: 0 3px 0 var(--border-strong);
+        }
+
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+        @media (max-width: 960px) {
+            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .hero-illustration { display: none; }
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .grid-2 > .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #catCard {
+            display: flex;
+            flex-direction: column;
+        }
+        #categoryBreakdown {
+            display: flex;
+            flex-direction: column;
+        }
+        .sharing-actions-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .owner-role-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--warn-ink);
+        }
+        [data-theme="dark"] .owner-role-label {
+            color: var(--ink-secondary);
+        }
+        .member-role-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-muted);
+        }
+        .member-kickable {
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .member-kickable:hover {
+            background: var(--err-bg) !important;
+            border-color: var(--err-border) !important;
+        }
+
+        .collapse-btn {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 9px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg-surface-alt);
+            color: var(--ink-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        .collapse-btn:hover { background: var(--aqua-soft); }
+        [data-theme="dark"] .collapse-btn:hover { background: var(--teal-deep); }
+        .collapse-btn svg { transition: transform 0.22s ease; }
+        .collapse-btn.collapsed svg { transform: rotate(-90deg); }
+        .card.subs-collapsed .card-header,
+        .group-card.group-collapsed .card-header {
+            min-height: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .group-card.menu-open { z-index: 60; }
+        .copy-code-pill {
+            cursor: pointer;
+            border: 1.5px solid var(--warn-border);
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .copy-code-pill:hover {
+            background: #DFD1BF;
+            border-color: #9A7D5E;
+        }
+        [data-theme="dark"] .copy-code-pill {
+            background: #17353F;
+            color: #D7E5E5;
+            border-color: var(--border-strong);
+        }
+        [data-theme="dark"] .copy-code-pill:hover {
+            background: #1F4552;
+            border-color: var(--aqua-soft);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 46px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid var(--border-subtle);
+        }
+
+        .card-header h3 {
+            font-size: 17px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 20px 18px 18px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            margin-top: 10px;
+            min-height: 124px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-chip {
+            position: absolute;
+            top: -13px;
+            left: 16px;
+            background: var(--aqua-soft);
+            color: #1B3B46;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 2px 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .kpi-chip {
+            background: var(--seafoam);
+            color: #FFFFFF;
+        }
+
+        .kpi-value {
+            font-family: 'Nunito', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin-top: 6px;
+            color: var(--ink-primary);
+            white-space: nowrap;
+        }
+
+        .kpi-sub {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            font-weight: 600;
+            margin-top: 4px;
+            min-height: 19px;
+        }
+
+        .kpi-card .kpi-sub {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        
+        label {
+            display: block;
+            font-size: 13px;
+            line-height: 20px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-page);
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 13px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--seafoam);
+            background: var(--bg-surface);
+        }
+
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1.5px solid transparent;
+        }
+        .badge-aqua { background: var(--bg-accent-soft); color: var(--ink-primary); border-color: var(--seafoam); }
+        .badge-sand { background: var(--bg-sand-soft); color: var(--ink-primary); border-color: var(--sand); }
+        .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+        .badge-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-border); }
+        .badge-err { background: var(--err-bg); color: var(--err-ink); border-color: var(--err-border); }
+
+        
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background: var(--bg-surface-alt);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--seafoam);
+            transition: width 0.3s ease, background-color 0.2s ease;
+        }
+        .progress-fill.warn { background: var(--sand); }
+        .progress-fill.over { background: var(--err-border); }
+
+        
+        .sub-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .sub-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg-surface-alt);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 13px 16px;
+            position: relative;
+        }
+        .sub-row.paused { border-style: dashed; }
+        .sub-row.paused .sub-main,
+        .sub-row.paused .sub-price-box,
+        .sub-row.paused .pay-box { opacity: 0.58; }
+        .sub-row.menu-open { z-index: 60; }
+
+        .sub-main { min-width: 0; flex: 1; }
+        .sub-title-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .sub-title { font-size: 16px; }
+        .sub-due-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sub-meta-toggle {
+            display: none;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink-muted);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, color 0.15s ease, background 0.15s ease;
+        }
+        .sub-meta-toggle:hover {
+            color: var(--ink-primary);
+            background: var(--bg-surface-alt);
+        }
+        .sub-meta-toggle svg { transition: transform 0.2s ease; }
+        .sub-row.meta-open .sub-meta-toggle svg { transform: rotate(180deg); }
+        .sub-meta-line {
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+        .sub-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 22px;
+            flex-shrink: 0;
+        }
+        .sub-price-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            text-align: right;
+            line-height: 1.25;
+        }
+        .sub-price-main { font-size: 17px; font-weight: 800; white-space: nowrap; }
+        .sub-price-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; white-space: nowrap; margin-top: 2px; }
+
+        .due-pill {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            padding: 0;
+            font-size: 13px;
+            font-weight: 800;
+            color: #267385;
+            white-space: nowrap;
+        }
+        [data-theme="dark"] .due-pill {
+            color: #7AC7CE;
+        }
+        .due-pill.overdue,
+        [data-theme="dark"] .due-pill.overdue {
+            color: var(--err-ink);
+            font-weight: 800;
+        }
+        .sub-row.shared {
+            background: #DFD1BF;
+            border-color: #9A7D5E;
+        }
+        [data-theme="dark"] .sub-row.shared {
+            background: #1D3D48;
+            border-color: var(--border-strong);
+        }
+        .shared-group-name {
+            display: inline-block;
+            margin-right: 14px;
+            font-weight: 800;
+            color: var(--warn-ink);
+        }
+        [data-theme="dark"] .shared-group-name {
+            color: var(--ink-secondary);
+        }
+
+        
+        .pay-box {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 2px solid var(--border-subtle);
+            background: var(--bg-surface);
+            cursor: pointer;
+            transition: background-color 0.16s ease, border-color 0.16s ease;
+            flex-shrink: 0;
+            margin: 0;
+        }
+        .pay-box:hover {
+            border-color: var(--seafoam);
+        }
+        .pay-box input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+        .pay-box svg {
+            display: block;
+            width: 20px;
+            height: 20px;
+            stroke: var(--border-subtle);
+            opacity: 0.35;
+            transition: stroke 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+        }
+        .pay-box.paid {
+            background: var(--teal-deep);
+            border-color: var(--border-strong);
+        }
+        .pay-box.paid svg {
+            stroke: var(--ink-on-dark);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        
+        .kebab-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .kebab-btn {
+            width: 30px;
+            height: 42px;
+            border: none;
+            background: transparent;
+            color: var(--ink-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.15s ease;
+        }
+        .kebab-btn svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+        .kebab-btn:hover { color: var(--ink-primary); }
+        .kebab-menu {
+            position: absolute;
+            right: 0;
+            top: 46px;
+            min-width: 155px;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: var(--shadow-card);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            opacity: 0;
+            transform: translateY(-4px) scale(0.97);
+            pointer-events: none;
+            transition: opacity 0.16s ease, transform 0.16s ease;
+        }
+        .kebab-menu.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .kebab-item {
+            background: transparent;
+            border: none;
+            color: var(--ink-primary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .kebab-item:hover { background: var(--bg-surface-alt); }
+        .kebab-item.danger { color: var(--err-ink); }
+        .kebab-item.danger:hover { background: var(--err-bg); }
+
+        @media (max-width: 640px) {
+            .card { padding: 15px 14px; border-radius: 16px; }
+            #allSubsCard .card-header {
+                flex-wrap: nowrap;
+                align-items: center;
+                gap: 10px;
+            }
+            .filters-bar .btn-add-sub {
+                width: 100%;
+                margin-left: 0 !important;
+            }
+            .sharing-actions-row {
+                gap: 8px;
+            }
+            .sharing-actions-row .btn {
+                padding: 9px 10px;
+                font-size: 12.5px;
+                line-height: 1.25;
+                text-align: center;
+            }
+            .group-card {
+                padding: 14px;
+                border-radius: 16px;
+            }
+            .group-card .card-header {
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .group-card .card-header > div:first-child {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+            .group-card .card-header > div:first-child .flex-row {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .group-card .card-header > div:last-child {
+                width: 100%;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .group-card .sub-list { gap: 10px; }
+            #groupSubSplitRows .flex-row {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .sub-row {
+                flex-wrap: wrap;
+                padding: 12px 13px;
+                gap: 10px;
+            }
+            .sub-main { width: 100%; }
+            .sub-title-line {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                width: 100%;
+            }
+            .sub-title { font-size: 15.5px; }
+            .sub-due-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .sub-meta-toggle { display: inline-flex; }
+            .sub-meta-line { display: none; margin-top: 7px; }
+            .sub-row.meta-open .sub-meta-line { display: block; }
+            .sub-right {
+                width: 100%;
+                justify-content: flex-end;
+                padding-top: 8px;
+                border-top: 1px solid var(--border-subtle);
+                gap: 16px;
+            }
+            .sub-price-box { margin-right: auto; align-items: flex-start; text-align: left; }
+            .filters-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px !important;
+            }
+            .filter-group {
+                display: grid;
+                grid-template-columns: 105px 1fr;
+                align-items: center;
+                width: 100%;
+                gap: 10px;
+            }
+            .filter-group .filter-label {
+                order: 1;
+                text-align: left;
+            }
+            .filter-group select {
+                order: 2;
+                width: 100% !important;
+            }
+            .modal-box {
+                padding: 12px 14px;
+                border-radius: 16px;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+            .modal-box .card-header {
+                margin-bottom: 6px;
+                padding-bottom: 6px;
+                min-height: 30px;
+            }
+            .modal-box .grid-2 {
+                gap: 4px;
+            }
+            .modal-box label {
+                margin-bottom: 2px;
+                font-size: 11.5px;
+            }
+            .modal-box input,
+            .modal-box select {
+                margin-bottom: 5px;
+                padding: 6px 9px;
+                font-size: 13px;
+            }
+            .modal-box .grid-2 > div > input,
+            .modal-box .grid-2 > div > select {
+                margin-bottom: 4px;
+            }
+        }
+
+        
+        .pay-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--ink-primary);
+            user-select: none;
+        }
+        .pay-check input[type="checkbox"] {
+            accent-color: var(--teal-deep);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+        .pay-check.paid {
+            background: var(--ok-bg);
+            color: var(--ok-ink);
+            border-color: var(--ok-border);
+        }
+        .pay-check.paid input[type="checkbox"] {
+            accent-color: var(--ok-border);
+        }
+        .filter-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .filter-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            white-space: nowrap;
+        }
+
+        
+        .cat-bar-row { margin-bottom: 10px; }
+        .cat-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .cat-bar-track { height: 10px; background: var(--bg-surface-alt); border: 1px solid var(--border-subtle); border-radius: 999px; overflow: hidden; }
+        .cat-bar-fill { height: 100%; background: var(--teal-deep); }
+        [data-theme="dark"] .cat-bar-fill { background: var(--aqua-soft); }
+
+        
+        .rates-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .rate-pill {
+            background: var(--bg-page);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 8px 14px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        
+        .group-card {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+        .member-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--bg-surface-alt);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 11px;
+            margin-bottom: 8px;
+        }
+
+        
+        .days-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .day-chip {
+            padding: 6px 12px;
+            min-width: 102px;
+            text-align: center;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-subtle);
+            background: var(--bg-page);
+            color: var(--ink-primary);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .day-chip.selected {
+            background: var(--teal-deep);
+            color: #FFFFFF;
+            border-color: var(--border-strong);
+        }
+
+        
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .switch-row:last-child { border-bottom: none; }
+
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 32, 38, 0.65);
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            z-index: 100;
+        }
+        .modal-box {
+            width: 100%;
+            max-width: 520px;
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 12px 28px rgba(15, 32, 38, 0.22);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        
+        .toast-area {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 200;
+            max-width: 360px;
+        }
+        .toast {
+            background: var(--bg-surface);
+            border: 2px solid var(--border-strong);
+            border-left-width: 6px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast.ok { border-left-color: var(--ok-border); }
+        .toast.err { border-left-color: var(--err-border); }
+
+        #themeBtn, #langBtn {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        #themeIcon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        #themeIcon svg {
+            display: block;
+        }
+
+        .hidden { display: none !important; }
+        .mt-12 { margin-top: 12px; }
+        .mt-20 { margin-top: 20px; }
+        .flex-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    </style>
+</head>
+<body>
+<div class="bg-scenery" aria-hidden="true">
+    
+    <svg class="bg-svg-desktop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+            <pattern id="coastalDots" width="32" height="32" patternUnits="userSpaceOnUse">
+                <circle cx="16" cy="16" r="1.8" fill="var(--bg-dot)" />
+            </pattern>
+        </defs>
+        <rect width="1440" height="900" fill="url(#coastalDots)" />
+
+        <circle cx="1290" cy="130" r="155" fill="var(--bg-layer-1)" />
+        <circle cx="1290" cy="130" r="95" fill="var(--bg-layer-3)" />
+        <circle cx="1290" cy="130" r="190" stroke="var(--bg-accent-line)" stroke-width="2" stroke-dasharray="10 10" opacity="0.45" />
+
+        <path d="M-80 900 V540 C-80 410 180 410 180 540 V900 Z" fill="var(--bg-layer-1)" />
+        <rect x="34" y="610" width="52" height="52" rx="14" transform="rotate(15 34 610)" fill="var(--bg-layer-3)" opacity="0.7" />
+
+        <path d="M0 755 Q 260 695 540 755 T 1080 755 T 1440 735 V900 H0 Z" fill="var(--bg-layer-2)" />
+        <path d="M0 815 Q 340 770 700 815 T 1440 800 V900 H0 Z" fill="var(--bg-layer-1)" />
+
+        <circle cx="110" cy="160" r="24" fill="var(--bg-layer-2)" stroke="var(--bg-accent-line)" stroke-width="2" opacity="0.65" />
+        <rect x="1340" y="640" width="44" height="44" rx="10" transform="rotate(-18 1340 640)" fill="var(--bg-layer-2)" stroke="var(--bg-accent-line)" stroke-width="2" opacity="0.6" />
+    </svg>
+
+    
+    <svg class="bg-svg-mobile" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+            <pattern id="coastalDotsMobile" width="21.5" height="21.5" patternUnits="userSpaceOnUse">
+                <circle cx="10.75" cy="10.75" r="1.5" fill="var(--bg-dot)" />
+            </pattern>
+        </defs>
+        <rect width="430" height="932" fill="url(#coastalDotsMobile)" />
+
+        
+        <circle cx="365" cy="95" r="88" fill="var(--bg-layer-1)" />
+        <circle cx="365" cy="95" r="52" fill="var(--bg-layer-3)" />
+        <circle cx="365" cy="95" r="110" stroke="var(--bg-accent-line)" stroke-width="1.8" stroke-dasharray="8 8" opacity="0.45" />
+
+        
+        <circle cx="48" cy="130" r="16" fill="var(--bg-layer-2)" stroke="var(--bg-accent-line)" stroke-width="1.8" opacity="0.6" />
+
+        
+        <rect x="358" y="450" width="36" height="36" rx="9" transform="rotate(20 358 450)" fill="var(--bg-layer-2)" stroke="var(--bg-accent-line)" stroke-width="1.8" opacity="0.55" />
+
+        
+        <path d="M-25 932 V720 C-25 650 115 650 115 720 V932 Z" fill="var(--bg-layer-1)" />
+        <path d="M0 800 Q 110 760 215 800 T 430 790 V932 H0 Z" fill="var(--bg-layer-2)" />
+        <path d="M0 855 Q 140 825 275 855 T 430 845 V932 H0 Z" fill="var(--bg-layer-1)" />
+    </svg>
+</div>
+<div class="container">
+    
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="11" r="6" fill="#AB9072" stroke="#F4EFEA" stroke-width="2"/>
+                    <path d="M3 19C6 16.5 9 16.5 12 19C15 21.5 18 21.5 21 19C23 17.3 24.5 17.2 26 18.2" stroke="#B4D7D8" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M4 23.5C7 21.2 10 21.2 13 23.5C16 25.8 19 25.8 22 23.5" stroke="#548C92" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1>SunSub</h1>
+                <p data-i18n="brandSubtitle">Управління підписками та регулярними витратами</p>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="btn btn-outline btn-sm" onclick="toggleLang()" id="langBtn" aria-label="Switch language">UA</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleTheme()" id="themeBtn" aria-label="Змінити тему">
+                <span id="themeIcon"></span>
+            </button>
+        </div>
+    </header>
+
+    
+    <template id="walletIllustrationTemplate">
+        <svg width="164" height="106" viewBox="0 0 164 106" fill="none">
+            <rect x="18" y="22" width="128" height="72" rx="16" fill="#285260" stroke="#1B3B46" stroke-width="2.5"/>
+            <rect x="28" y="10" width="96" height="44" rx="10" fill="#B4D7D8" stroke="#285260" stroke-width="2.5"/>
+            <rect x="42" y="20" width="44" height="7" rx="3.5" fill="#285260"/>
+            <rect x="42" y="32" width="28" height="5" rx="2.5" fill="#548C92"/>
+            <rect x="10" y="36" width="136" height="58" rx="16" fill="#548C92" stroke="#285260" stroke-width="2.5"/>
+            <rect x="108" y="54" width="46" height="24" rx="8" fill="#AB9072" stroke="#285260" stroke-width="2.5"/>
+            <circle cx="122" cy="66" r="5" fill="#F4EFEA" stroke="#285260" stroke-width="2"/>
+        </svg>
+    </template>
+
+    
+    <nav class="nav-tabs hidden" id="mainNav">
+        <button class="nav-tab active" data-tab="tab-subs" onclick="switchTab('tab-subs')" data-i18n="tabSubs">Підписки</button>
+        <button class="nav-tab" data-tab="tab-sharing" onclick="switchTab('tab-sharing')" data-i18n="tabSharing">Спільний доступ</button>
+        <button class="nav-tab" data-tab="tab-notifs" onclick="switchTab('tab-notifs')" data-i18n="tabNotifs">Сповіщення</button>
+        <button class="nav-tab" data-tab="tab-auth" onclick="switchTab('tab-auth')" id="navAuthTab" data-i18n="tabLogin">Увійти</button>
+    </nav>
+
+    
+    <section id="authGate" class="auth-gate hidden">
+        <div class="card" id="loginCard">
+            <div class="card-header">
+                <h3 data-i18n="loginTitle">Вхід у SunSub</h3>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <label data-i18n="emailLabel">Електронна пошта</label>
+                <input type="email" id="loginEmail" placeholder="name@example.com" />
+                <label data-i18n="passwordLabel">Пароль</label>
+                <input type="password" id="loginPassword" data-i18n-placeholder="regPasswordPh" placeholder="Мінімум 8 символів" />
+                <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="loginBtn">Увійти до кабінету</button>
+            </form>
+            <div class="auth-switch">
+                <span data-i18n="goToRegisterPrompt">Ще не маєте акаунту?</span>
+                <button type="button" class="link-btn" onclick="showAuthMode('register')" data-i18n="goToRegister">Зареєструватися</button>
+            </div>
+        </div>
+
+        <div class="card hidden" id="registerCard">
+            <div class="card-header">
+                <h3 data-i18n="registerTitle">Створити акаунт</h3>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <label data-i18n="fullNameLabel">Ім'я користувача</label>
+                <input type="text" id="regName" data-i18n-placeholder="fullNamePh" placeholder="username" />
+                <label data-i18n="emailLabel">Електронна пошта</label>
+                <input type="email" id="regEmail" placeholder="name@example.com" />
+                <label data-i18n="regPasswordLabel">Пароль</label>
+                <input type="password" id="regPassword" data-i18n-placeholder="regPasswordPh" placeholder="Мінімум 8 символів" />
+                <button type="submit" class="btn btn-secondary" style="width:100%;" data-i18n="registerBtn">Зареєструватися</button>
+            </form>
+            <div class="auth-switch">
+                <span data-i18n="goToLoginPrompt">Вже маєте акаунт?</span>
+                <button type="button" class="link-btn" onclick="showAuthMode('login')" data-i18n="goToLogin">Увійти</button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="tab-auth" class="tab-panel hidden">
+        <div class="card" id="profileCard">
+            <div class="card-header">
+                <div class="flex-row">
+                    <h3 data-i18n="profileTitle">Профіль користувача</h3>
+                    <span class="role-tag" id="profileRoleLabel">regular</span>
+                    <span class="badge badge-ok" id="profileActiveBadge" data-i18n="activeBadge">Активний</span>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="handleLogout()" id="logoutBtn" data-i18n="logoutBtn">Вийти</button>
+            </div>
+            <div class="grid-4">
+                <div>
+                    <div class="kpi-sub" data-i18n="fullNameLabel">Ім'я користувача</div>
+                    <strong id="profileFullName">—</strong>
+                </div>
+                <div>
+                    <div class="kpi-sub">Email</div>
+                    <strong id="profileEmail">—</strong>
+                </div>
+                <div>
+                    <div class="kpi-sub" data-i18n="uuidLabel">Ваш User UUID (для запрошень)</div>
+                    <div class="flex-row">
+                        <span class="mono" id="profileUuid">—</span>
+                        <button class="btn btn-outline btn-sm" onclick="copyMyUuid()" data-i18n="copyBtn">Копіювати</button>
+                    </div>
+                </div>
+                <div>
+                    <label data-i18n="defaultCurrencyLabel" style="margin-bottom:4px;">Основна валюта</label>
+                    <select id="defaultCurrencySelect" onchange="changeDefaultCurrency(this.value)" style="margin-bottom:0; padding:6px 10px;">
+                        <option value="UAH">UAH (₴)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-20" style="padding-top:14px; border-top:1.5px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <span class="kpi-sub" style="font-weight:800;" data-i18n="kpiRatesChip">Курс НБУ</span>
+                <div class="rates-strip" id="nbuRatesStrip" style="margin-top:0;">
+                    <span class="rate-pill">USD: —</span>
+                    <span class="rate-pill">EUR: —</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-20 hidden" id="adminRoleCard">
+            <div class="card-header">
+                <h3 data-i18n="adminRoleTitle">Керування ролями користувачів</h3>
+            </div>
+            <form onsubmit="handleUpdateUserRole(event)" class="grid-3" style="align-items:end;">
+                <div>
+                    <label data-i18n="targetUserUuidLabel">User UUID користувача</label>
+                    <input type="text" id="roleTargetUuid" required placeholder="550e8400-e29b-41d4-a716-446655440000" style="margin-bottom:0;" />
+                </div>
+                <div>
+                    <label data-i18n="newRoleLabel">Нова роль</label>
+                    <select id="roleTargetValue" style="margin-bottom:0;">
+                        <option value="regular">regular</option>
+                        <option value="group_owner">group_owner</option>
+                        <option value="member">member</option>
+                        <option value="admin">admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="updateRoleBtn">Оновити роль</button>
+            </form>
+        </div>
+    </section>
+
+    
+    <section id="tab-subs" class="tab-panel">
+        
+        <div class="card" id="allSubsCard">
+            <div class="card-header">
+                <div class="flex-row" style="gap:10px;">
+                    <button type="button" id="toggleSubsBtn" class="collapse-btn" onclick="toggleAllSubs()" aria-expanded="true" aria-label="Toggle subscriptions">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h3 data-i18n="allSubsTitle">Усі підписки</h3>
+                </div>
+                <span class="sub-price-main" id="kpiTotalUah">0.00 ₴ / міс</span>
+            </div>
+
+            <div id="allSubsBody">
+                <div class="flex-row filters-bar" style="margin-bottom:14px; gap:14px; flex-wrap:wrap;">
+                    <div class="filter-group">
+                        <span class="filter-label" data-i18n="sortLabel">Сортування:</span>
+                        <select id="sortSubs" onchange="loadSubscriptions()" style="width:auto; margin:0; padding:6px 10px;">
+                            <option value="next_date_asc" data-i18n="sortNearest">Найближча дата</option>
+                            <option value="next_date_desc" data-i18n="sortFarthest">Найдальша дата</option>
+                            <option value="price_desc" data-i18n="sortPriceDesc">Спочатку дорожчі</option>
+                            <option value="price_asc" data-i18n="sortPriceAsc">Спочатку дешевші</option>
+                            <option value="title_asc" data-i18n="sortTitleAsc">За назвою (А–Я)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label" data-i18n="catFilterLabel">Категорія:</span>
+                        <select id="filterCategory" onchange="loadSubscriptions()" style="width:auto; margin:0; padding:6px 10px;">
+                            <option value="" data-i18n="allCatsOpt">Усі</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label" data-i18n="statusFilterLabel">Статус:</span>
+                        <select id="filterStatus" onchange="loadSubscriptions()" style="width:auto; margin:0; padding:6px 10px;">
+                            <option value="" selected data-i18n="allStatusOpt">Усі</option>
+                            <option value="active" data-i18n="statusActivePlural">Активні</option>
+                            <option value="paused" data-i18n="statusInactivePlural">Неактивні</option>
+                            <option value="shared" data-i18n="statusSharedFilter">Спільні</option>
+                            <option value="paid" data-i18n="statusPaidFilter">Оплачено</option>
+                            <option value="unpaid" data-i18n="statusUnpaidFilter">Неоплачено</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-sm btn-add-sub" style="margin-left:auto;" onclick="openAddModal()" data-i18n="addSubBtnModal">+ Додати підписку</button>
+                </div>
+
+                <div id="subscriptionsList" class="sub-list"></div>
+            </div>
+        </div>
+
+        
+        <div class="card mt-20" id="catCard">
+            <div class="card-header">
+                <h3 data-i18n="catTitle">Витрати за категоріями (місяць)</h3>
+            </div>
+            <div id="categoryBreakdown" data-i18n="noActiveSubs">Немає активних підписок.</div>
+        </div>
+    </section>
+
+    
+    <section id="tab-sharing" class="tab-panel hidden">
+        <div class="sharing-actions-row">
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="openCreateGroupModal()" data-i18n="createGroupBtn">+ Створити спільну групу</button>
+            <button type="button" class="btn btn-outline" style="width:100%;" onclick="openJoinGroupModal()" data-i18n="joinGroupBtn">Приєднатися за кодом</button>
+        </div>
+
+        <div id="groupsContainer" class="mt-20"></div>
+    </section>
+
+    
+    <section id="tab-notifs" class="tab-panel hidden">
+        <div class="grid-2">
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 data-i18n="notifPrefsTitle">Налаштування сповіщень</h3>
+                </div>
+
+                <div class="switch-row">
+                    <div>
+                        <strong data-i18n="prefEmailTitle">Email-сповіщення</strong>
+                        <div class="kpi-sub" data-i18n="prefEmailSub">Надсилати листи (локально у Mailpit)</div>
+                    </div>
+                    <input type="checkbox" id="prefEmailEnabled" style="width:20px; height:20px;" />
+                </div>
+                <div class="switch-row">
+                    <div>
+                        <strong data-i18n="prefTgTitle">Telegram-сповіщення</strong>
+                        <div class="kpi-sub" data-i18n="prefTgSub">Миттєві алерти в бот</div>
+                    </div>
+                    <input type="checkbox" id="prefTelegramEnabled" style="width:20px; height:20px;" />
+                </div>
+                <div class="switch-row">
+                    <div>
+                        <strong data-i18n="prefPayTitle">Нагадування про оплати</strong>
+                        <div class="kpi-sub" data-i18n="prefPaySub">Попереджати перед датою списання</div>
+                    </div>
+                    <input type="checkbox" id="prefNotifyPayments" style="width:20px; height:20px;" />
+                </div>
+                <div class="switch-row">
+                    <div>
+                        <strong data-i18n="prefLimTitle">Алерти про ліміт бюджету</strong>
+                        <div class="kpi-sub" data-i18n="prefLimSub">Повідомляти про перевищення ліміту</div>
+                    </div>
+                    <input type="checkbox" id="prefNotifyLimits" style="width:20px; height:20px;" />
+                </div>
+
+                <div class="mt-12">
+                    <label data-i18n="daysBeforeLabel">Нагадувати за скільки днів до списання:</label>
+                    <div class="days-chips" id="daysBeforeChips">
+                        <button type="button" class="day-chip" data-day="7" onclick="toggleDayChip(7)" data-i18n="day7">За 7 дн.</button>
+                        <button type="button" class="day-chip" data-day="3" onclick="toggleDayChip(3)" data-i18n="day3">За 3 дн.</button>
+                        <button type="button" class="day-chip" data-day="1" onclick="toggleDayChip(1)" data-i18n="day1">За 1 дн.</button>
+                        <button type="button" class="day-chip" data-day="0" onclick="toggleDayChip(0)" data-i18n="day0">У день оплати</button>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="handleSavePreferences()" style="width:100%;" data-i18n="savePrefsBtn">Зберегти налаштування</button>
+            </div>
+
+            
+            <div style="display:flex; flex-direction:column; gap:20px;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="tgLinkTitle">Прив'язка Telegram-бота</h3>
+                        <span class="badge" id="tgStatusBadge">...</span>
+                    </div>
+                    <div id="tgLinkBox">
+                        <p class="kpi-sub" style="margin-bottom:12px;" data-i18n="tgLinkSub">Підключіть @SunSubNotifyBot, щоб отримувати нагадування прямо у Telegram.</p>
+                        <div class="flex-row">
+                            <button class="btn btn-secondary" onclick="handleGenerateTgLink()" data-i18n="getTgLinkBtn">Отримати посилання для прив'язки</button>
+                            <button class="btn btn-danger hidden" id="tgUnlinkBtn" onclick="handleUnlinkTg()" data-i18n="unlinkTgBtn">Відв'язати</button>
+                        </div>
+                        <div id="tgDeepLinkResult" class="mt-12 hidden"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-i18n="testMailpitTitle">Тестування та пошта</h3>
+                    </div>
+                    <p class="kpi-sub" style="margin-bottom:14px;" data-i18n="testMailpitSub">Надішліть тестове сповіщення в усі увімкнені канали або відкрийте поштову скриньку Mailpit.</p>
+                    <div class="flex-row">
+                        <button class="btn btn-sand" onclick="handleSendTestNotif()" data-i18n="sendTestBtn">Надіслати тест</button>
+                        <a href="http://localhost:8025" target="_blank" class="btn btn-outline" data-i18n="openMailpitBtn">Відкрити Mailpit (:8025) ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card mt-20">
+            <div class="card-header">
+                <h3 data-i18n="notifHistoryTitle">Історія сповіщень</h3>
+                <button class="btn btn-outline btn-sm" onclick="loadNotifHistory()" data-i18n="refreshBtn">Оновити</button>
+            </div>
+            <div id="notifHistoryList" class="sub-list" data-i18n="noNotifs">Немає сповіщень.</div>
+        </div>
+    </section>
+</div>
+
+<div id="subModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="card-header">
+            <h3 id="subModalTitle" data-i18n="newSubTitle">Нова підписка</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeSubModal()">✕</button>
+        </div>
+        <form onsubmit="handleSaveSubModal(event)">
+            <input type="hidden" id="modalSubId" />
+            <label data-i18n="subTitleLabel">Назва сервісу</label>
+            <input type="text" id="modalSubTitle" required placeholder="Netflix, Spotify, GitHub Copilot..." />
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="priceLabel">Ціна</label>
+                    <input type="number" step="0.01" min="0.01" id="modalSubPrice" required placeholder="199.00" />
+                </div>
+                <div>
+                    <label data-i18n="currencyLabel">Валюта</label>
+                    <select id="modalSubCurrency">
+                        <option value="UAH">UAH (₴)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="periodLabel">Період списання</label>
+                    <select id="modalSubPeriod" onchange="toggleCustomPeriodRow()">
+                        <option value="monthly" data-i18n="periodMonthly">Щомісяця</option>
+                        <option value="weekly" data-i18n="periodWeekly">Щотижня</option>
+                        <option value="yearly" data-i18n="periodYearly">Щорічно</option>
+                        <option value="custom" data-i18n="periodCustom">Власний період</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-i18n="statusLabel">Статус</label>
+                    <select id="modalSubStatus">
+                        <option value="active" data-i18n="statusActive">Активна</option>
+                        <option value="paused" data-i18n="statusInactive">Неактивна</option>
+                    </select>
+                </div>
+            </div>
+
+            
+            <div id="customPeriodRow" class="grid-2 hidden" style="background:var(--bg-surface-alt); padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-subtle); margin-bottom:13px;">
+                <div>
+                    <label data-i18n="everyNLabel">Кожні (число)</label>
+                    <input type="number" min="1" max="365" id="modalCustomInterval" value="3" style="margin-bottom:0;" />
+                </div>
+                <div>
+                    <label data-i18n="unitLabel">Одиниця часу</label>
+                    <select id="modalCustomUnit" style="margin-bottom:0;">
+                        <option value="day" data-i18n="unitDay">днів</option>
+                        <option value="week" data-i18n="unitWeek">тижнів</option>
+                        <option value="month" data-i18n="unitMonth">місяців</option>
+                        <option value="year" data-i18n="unitYear">років</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="categoryLabel">Категорія</label>
+                    <select id="modalSubCategory" onchange="toggleNewCategoryRow()"></select>
+                </div>
+                <div>
+                    <label data-i18n="nextDateLabel">Дата наступного платежу</label>
+                    <input type="date" id="modalSubDate" required />
+                </div>
+            </div>
+
+            
+            <div id="newCategoryRow" class="flex-row hidden" style="background:var(--bg-surface-alt); padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-subtle); margin-bottom:13px;">
+                <input type="text" id="modalNewCatInput" data-i18n-placeholder="newCatPh" placeholder="Створити нову категорію..." style="flex:1; margin-bottom:0;" />
+                <button type="button" class="btn btn-outline btn-sm" onclick="addCategoryFromModal()" data-i18n="createCatBtn">Додати</button>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="endDateLabel">Дата завершення (опціонально)</label>
+                    <input type="date" id="modalSubEndDate" />
+                </div>
+                <div>
+                    <label data-i18n="noteLabel">Нотатка (опціонально)</label>
+                    <input type="text" id="modalSubDesc" data-i18n-placeholder="notePh" placeholder="Наприклад: карта Mono" />
+                </div>
+            </div>
+
+            <div class="flex-row" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" onclick="closeSubModal()" data-i18n="cancelBtn">Скасувати</button>
+                <button type="submit" class="btn btn-primary" data-i18n="saveChangesBtn">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="groupModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="card-header">
+            <h3 id="groupModalTitle" data-i18n="createGroupTitle">Створити спільну групу</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeGroupModal()">✕</button>
+        </div>
+        <form onsubmit="handleSaveGroupModal(event)">
+            <input type="hidden" id="modalGroupId" />
+            <label data-i18n="groupNameLabel">Назва групи</label>
+            <input type="text" id="modalGroupName" required data-i18n-placeholder="groupNamePh" placeholder="Родина, Друзі Spotify, Команда..." />
+            <label data-i18n="descLabel">Опис (опціонально)</label>
+            <input type="text" id="modalGroupDesc" data-i18n-placeholder="groupDescPh" placeholder="Спільні медіа та хмарні підписки" />
+            <button type="submit" id="groupModalSubmitBtn" class="btn btn-primary" style="width:100%;" data-i18n="createSubmitBtn">Створити</button>
+        </form>
+    </div>
+</div>
+
+<div id="joinGroupModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="card-header">
+            <h3 data-i18n="joinGroupTitle">Приєднатися за кодом запрошення</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeJoinGroupModal()">✕</button>
+        </div>
+        <form onsubmit="handleJoinGroup(event)">
+            <label data-i18n="inviteCodeLabel">Код групи</label>
+            <input type="text" id="joinCodeInput" required maxlength="16" data-i18n-placeholder="inviteCodePh" placeholder="AB12CD" style="text-transform: uppercase;" />
+            <p class="kpi-sub" style="margin-bottom:14px;" data-i18n="inviteTip">Попросіть власника групи натиснути на плашку з кодом у картці групи, щоб скопіювати його.</p>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="joinSubmitBtn">Увійти</button>
+        </form>
+    </div>
+</div>
+
+<div id="groupSubModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="card-header">
+            <h3 id="groupSubModalTitle" data-i18n="newSubTitle">Нова підписка</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeGroupSubModal()">✕</button>
+        </div>
+        <form onsubmit="handleSaveGroupSubModal(event)">
+            <input type="hidden" id="modalGroupSubGroupId" />
+            <input type="hidden" id="modalGroupSubId" />
+            <label data-i18n="subTitleLabel">Назва сервісу</label>
+            <input type="text" id="modalGroupSubTitle" required placeholder="Spotify Family, iCloud+..." />
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="priceLabel">Ціна</label>
+                    <input type="number" step="0.01" min="0.01" id="modalGroupSubPrice" required placeholder="299.00" />
+                </div>
+                <div>
+                    <label data-i18n="currencyLabel">Валюта</label>
+                    <select id="modalGroupSubCurrency">
+                        <option value="UAH">UAH (₴)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="periodLabel">Період списання</label>
+                    <select id="modalGroupSubPeriod" onchange="toggleGroupCustomPeriodRow()">
+                        <option value="monthly" data-i18n="periodMonthly">Щомісяця</option>
+                        <option value="weekly" data-i18n="periodWeekly">Щотижня</option>
+                        <option value="yearly" data-i18n="periodYearly">Щорічно</option>
+                        <option value="custom" data-i18n="periodCustom">Власний період</option>
+                    </select>
+                </div>
+                <div>
+                    <label data-i18n="statusLabel">Статус</label>
+                    <select id="modalGroupSubStatus">
+                        <option value="active" data-i18n="statusActive">Активна</option>
+                        <option value="paused" data-i18n="statusInactive">Неактивна</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="groupCustomPeriodRow" class="grid-2 hidden" style="background:var(--bg-surface-alt); padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-subtle); margin-bottom:13px;">
+                <div>
+                    <label data-i18n="everyNLabel">Кожні (число)</label>
+                    <input type="number" min="1" max="365" id="modalGroupCustomInterval" value="3" style="margin-bottom:0;" />
+                </div>
+                <div>
+                    <label data-i18n="unitLabel">Одиниця часу</label>
+                    <select id="modalGroupCustomUnit" style="margin-bottom:0;">
+                        <option value="day" data-i18n="unitDay">днів</option>
+                        <option value="week" data-i18n="unitWeek">тижнів</option>
+                        <option value="month" data-i18n="unitMonth">місяців</option>
+                        <option value="year" data-i18n="unitYear">років</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="categoryLabel">Категорія</label>
+                    <select id="modalGroupSubCategory" onchange="toggleGroupNewCategoryRow()"></select>
+                </div>
+                <div>
+                    <label data-i18n="nextDateLabel">Дата наступного платежу</label>
+                    <input type="date" id="modalGroupSubDate" required />
+                </div>
+            </div>
+
+            <div id="groupNewCategoryRow" class="flex-row hidden" style="background:var(--bg-surface-alt); padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-subtle); margin-bottom:13px;">
+                <input type="text" id="modalGroupNewCatInput" data-i18n-placeholder="newCatPh" placeholder="Створити нову категорію..." style="flex:1; margin-bottom:0;" />
+                <button type="button" class="btn btn-outline btn-sm" onclick="addCategoryFromGroupModal()" data-i18n="createCatBtn">Додати</button>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <label data-i18n="endDateLabel">Дата завершення (опціонально)</label>
+                    <input type="date" id="modalGroupSubEndDate" />
+                </div>
+                <div>
+                    <label data-i18n="noteLabel">Нотатка (опціонально)</label>
+                    <input type="text" id="modalGroupSubDesc" data-i18n-placeholder="notePh" placeholder="Наприклад: карта Mono" />
+                </div>
+            </div>
+
+            <label data-i18n="splitModeLabel">Розподіл часток між учасниками</label>
+            <select id="modalGroupSubSplitMode" onchange="renderGroupSubSplitInputs()">
+                <option value="equal" data-i18n="splitEqual">Порівну</option>
+                <option value="percent" data-i18n="splitPercent">У відсотках (%)</option>
+                <option value="currency" data-i18n="splitCurrency">У валюті</option>
+            </select>
+            <div id="groupSubSplitRows" class="hidden" style="background:var(--bg-surface-alt); padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-subtle); margin-bottom:13px;"></div>
+
+            <div class="flex-row" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-outline" onclick="closeGroupSubModal()" data-i18n="cancelBtn">Скасувати</button>
+                <button type="submit" class="btn btn-primary" data-i18n="saveChangesBtn">Зберегти</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+    let accessToken = localStorage.getItem('sunsub_access_token') || '';
+    let refreshToken = localStorage.getItem('sunsub_refresh_token') || '';
+    let currentUser = null;
+    let cachedSubscriptions = [];
+    let selectedDaysBefore = [3, 1];
+
+    (function initTheme() {
+        const saved = localStorage.getItem('sunsub_theme') || 'light';
+        applyTheme(saved);
+    })();
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('sunsub_theme', theme);
+        const iconEl = document.getElementById('themeIcon');
+        if (theme === 'light') {
+            iconEl.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="5" fill="#AB9072" stroke="#285260" stroke-width="2"/>
+                <path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="#285260" stroke-width="2" stroke-linecap="round"/>
+            </svg>`;
+        } else {
+            iconEl.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A7.5 7.5 0 1 0 20.5 14.5Z" fill="#B4D7D8" stroke="#E0D7CF" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="17.5" cy="6.5" r="1.5" fill="#AB9072"/>
+            </svg>`;
+        }
+    }
+
+    function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    const i18n = {
+        uk: {
+            brandSubtitle: 'Управління підписками та регулярними витратами',
+            logoutBtn: 'Вийти',
+            tabAuth: 'Акаунт і Вхід',
+            tabSubs: 'Підписки',
+            tabSharing: 'Спільний доступ',
+            tabNotifs: 'Сповіщення',
+            tabLogin: 'Увійти',
+            loginTitle: 'Вхід у SunSub',
+            emailLabel: 'Електронна пошта',
+            passwordLabel: 'Пароль',
+            loginPasswordPh: 'Мінімум 8 символів',
+            loginBtn: 'Увійти до кабінету',
+            registerTitle: 'Створити акаунт',
+            fullNameLabel: 'Ім\'я користувача',
+            fullNamePh: 'username',
+            regPasswordLabel: 'Пароль',
+            regPasswordPh: 'Мінімум 8 символів',
+            registerBtn: 'Зареєструватися',
+            profileTitle: 'Профіль користувача',
+            activeBadge: 'Активний',
+            uuidLabel: 'Ваш User UUID (для запрошень)',
+            copyBtn: 'Копіювати',
+            kpiMonthlyChip: 'Місячні витрати',
+            kpiMonthlySub: 'В основній валюті за курсом НБУ',
+            kpiCountsChip: 'Активні / Неактивні',
+            kpiCountsSub: 'Неактивні не входять у ліміт',
+            kpiBudgetChip: 'Бюджет на місяць',
+            kpiRatesChip: 'Курс НБУ',
+            kpiRatesSub: 'Автоконвертація валют',
+            newSubTitle: 'Нова підписка',
+            addSubBtnModal: '+ Додати підписку',
+            sortLabel: 'Сортування:',
+            catFilterLabel: 'Категорія:',
+            statusFilterLabel: 'Статус:',
+            sortNearest: 'Найближча дата',
+            sortFarthest: 'Найдальша дата',
+            sortPriceDesc: 'Спочатку дорожчі',
+            sortPriceAsc: 'Спочатку дешевші',
+            sortTitleAsc: 'За назвою (А–Я)',
+            statusPaidFilter: 'Оплачено',
+            statusUnpaidFilter: 'Неоплачено',
+            statusSharedFilter: 'Спільні',
+            sharedBadgePrefix: 'Спільна',
+            paidBtnLabel: 'Оплачено',
+            defaultCurrencyLabel: 'Основна валюта',
+            everyNLabel: 'Кожні (число)',
+            unitLabel: 'Одиниця часу',
+            unitDay: 'днів',
+            unitWeek: 'тижнів',
+            unitMonth: 'місяців',
+            unitYear: 'років',
+            newCatPh: 'Створити нову категорію...',
+            createCatBtn: 'Додати',
+            subTitleLabel: 'Назва сервісу',
+            priceLabel: 'Ціна',
+            currencyLabel: 'Валюта',
+            periodLabel: 'Період списання',
+            periodMonthly: 'Щомісяця',
+            periodYearly: 'Щорічно',
+            periodWeekly: 'Щотижня',
+            periodCustom: 'Власний період',
+            categoryLabel: 'Категорія',
+            nextDateLabel: 'Дата наступного платежу',
+            endDateLabel: 'Дата завершення (опціонально)',
+            untilPrefix: 'до',
+            statusLabel: 'Статус',
+            statusActive: 'Активна',
+            statusActivePlural: 'Активні',
+            statusPaused: 'Неактивна',
+            statusInactive: 'Неактивна',
+            statusInactivePlural: 'Неактивні',
+            statusCancelled: 'Скасовані',
+            statusCancelledSingle: 'Скасована',
+            noteLabel: 'Нотатка (опціонально)',
+            noteShortLabel: 'Нотатка',
+            notePh: 'Наприклад: карта Mono',
+            addSubBtn: 'Додати підписку',
+            budgetTitle: 'Контроль місячного бюджету',
+            budgetLimitLabel: 'Ліміт витрат (₴)',
+            budgetThresholdLabel: 'Поріг попередження (%)',
+            saveBudgetBtn: 'Зберегти ліміт бюджету',
+            catTitle: 'Витрати за категоріями (місяць)',
+            noActiveSubs: 'Немає активних підписок.',
+            upcomingTitle: 'Найближчі списання (наступні 7 днів)',
+            noUpcoming: 'Немає запланованих списань у найближчі 7 днів.',
+            allSubsTitle: 'Усі підписки',
+            allCatsOpt: 'Усі',
+            allStatusOpt: 'Усі',
+            paidTip: 'Порада: ставте галочку «Оплачено» для власного трекінгу — вона автоматично зніметься, коли настане дата наступного платежу.',
+            createGroupTitle: 'Створити сімейну / спільну групу',
+            groupNameLabel: 'Назва групи',
+            groupNamePh: 'Родина, Друзі Spotify, Команда...',
+            descLabel: 'Опис (опціонально)',
+            groupDescPh: 'Спільні медіа та хмарні підписки',
+            createGroupBtn: 'Створити групу',
+            joinGroupTitle: 'Приєднатися за кодом запрошення',
+            inviteCodeLabel: 'Код групи',
+            inviteCodePh: 'AB12CD',
+            createSubmitBtn: 'Створити',
+            joinSubmitBtn: 'Увійти',
+            joinGroupBtn: 'Увійти до групи',
+            inviteTip: 'Попросіть власника групи скопіювати 6-значний код із картки його групи.',
+            notifPrefsTitle: 'Налаштування сповіщень',
+            prefEmailTitle: 'Email-сповіщення',
+            prefEmailSub: 'Надсилати листи (локально у Mailpit)',
+            prefTgTitle: 'Telegram-сповіщення',
+            prefTgSub: 'Миттєві алерти в бот',
+            prefPayTitle: 'Нагадування про оплати',
+            prefPaySub: 'Попереджати перед датою списання',
+            prefLimTitle: 'Алерти про ліміт бюджету',
+            prefLimSub: 'Повідомляти про перевищення ліміту',
+            daysBeforeLabel: 'Нагадувати за скільки днів до списання:',
+            day7: 'За 7 дн.',
+            day3: 'За 3 дн.',
+            day1: 'За 1 дн.',
+            day0: 'У день оплати',
+            savePrefsBtn: 'Зберегти налаштування',
+            tgLinkTitle: 'Прив\'язка Telegram-бота',
+            tgLinkSub: 'Підключіть @SunSubNotifyBot, щоб отримувати нагадування прямо у Telegram.',
+            getTgLinkBtn: 'Отримати посилання для прив\'язки',
+            unlinkTgBtn: 'Відв\'язати',
+            testMailpitTitle: 'Тестування та пошта',
+            testMailpitSub: 'Надішліть тестове сповіщення в усі увімкнені канали або відкрийте поштову скриньку Mailpit.',
+            sendTestBtn: 'Надіслати тест',
+            openMailpitBtn: 'Відкрити Mailpit (:8025) ↗',
+            notifHistoryTitle: 'Історія сповіщень',
+            refreshBtn: 'Оновити',
+            noNotifs: 'Немає сповіщень.',
+            editSubTitle: 'Редагувати підписку',
+            nameLabel: 'Назва',
+            cancelBtn: 'Скасувати',
+            saveChangesBtn: 'Зберегти зміни',
+            authRequiredToast: 'Будь ласка, спочатку увійдіть у свій акаунт',
+            tabProfile: 'Профіль',
+            goToRegisterPrompt: 'Ще не маєте акаунту?',
+            goToRegister: 'Зареєструватися',
+            goToLoginPrompt: 'Вже маєте акаунт?',
+            goToLogin: 'Увійти',
+            adminRoleTitle: 'Керування ролями користувачів',
+            targetUserUuidLabel: 'User UUID користувача',
+            newRoleLabel: 'Нова роль',
+            updateRoleBtn: 'Оновити роль',
+            nextPaymentInline: 'Наступне списання:',
+            resumeBtn: 'Відновити',
+            pauseBtn: 'Пауза',
+            editBtnShort: 'Ред.',
+            delBtnShort: 'Вид.',
+            emptySubsMsg: 'Список підписок за цим фільтром порожній.',
+            noSubsYetMsg: 'Ви ще не додали жодної підписки.',
+            splitModeLabel: 'Розподіл часток між учасниками',
+            splitEqual: 'Порівну',
+            splitPercent: 'У відсотках (%)',
+            splitCurrency: 'У валюті'
+        },
+        en: {
+            brandSubtitle: 'Subscription & Recurring Expense Management',
+            logoutBtn: 'Log out',
+            tabAuth: 'Account & Log In',
+            tabSubs: 'Subscriptions',
+            tabSharing: 'Sharing',
+            tabNotifs: 'Notifications',
+            tabLogin: 'Log in',
+            loginTitle: 'Log in to SunSub',
+            emailLabel: 'Email address',
+            passwordLabel: 'Password',
+            loginPasswordPh: 'Minimum 8 characters',
+            loginBtn: 'Log in',
+            registerTitle: 'Create account',
+            fullNameLabel: 'Username',
+            fullNamePh: 'username',
+            regPasswordLabel: 'Password',
+            regPasswordPh: 'Minimum 8 characters',
+            registerBtn: 'Register',
+            profileTitle: 'User profile',
+            activeBadge: 'Active',
+            uuidLabel: 'Your User UUID (for invites)',
+            copyBtn: 'Copy',
+            kpiMonthlyChip: 'Monthly spending',
+            kpiMonthlySub: 'In default currency via NBU',
+            kpiCountsChip: 'Active / Inactive',
+            kpiCountsSub: 'Inactive excluded from limit',
+            kpiBudgetChip: 'Monthly budget',
+            kpiRatesChip: 'NBU Rate',
+            kpiRatesSub: 'Auto currency conversion',
+            newSubTitle: 'New subscription',
+            addSubBtnModal: '+ Add subscription',
+            sortLabel: 'Sort:',
+            catFilterLabel: 'Category:',
+            statusFilterLabel: 'Status:',
+            sortNearest: 'Nearest date',
+            sortFarthest: 'Farthest date',
+            sortPriceDesc: 'Highest price',
+            sortPriceAsc: 'Lowest price',
+            sortTitleAsc: 'Title (A–Z)',
+            statusPaidFilter: 'Paid',
+            statusUnpaidFilter: 'Unpaid',
+            statusSharedFilter: 'Shared',
+            sharedBadgePrefix: 'Shared',
+            paidBtnLabel: 'Paid',
+            defaultCurrencyLabel: 'Default currency',
+            everyNLabel: 'Every (number)',
+            unitLabel: 'Time unit',
+            unitDay: 'days',
+            unitWeek: 'weeks',
+            unitMonth: 'months',
+            unitYear: 'years',
+            newCatPh: 'Create new category...',
+            createCatBtn: 'Add',
+            subTitleLabel: 'Service name',
+            priceLabel: 'Price',
+            currencyLabel: 'Currency',
+            periodLabel: 'Billing period',
+            periodMonthly: 'Monthly',
+            periodYearly: 'Yearly',
+            periodWeekly: 'Weekly',
+            periodCustom: 'Custom period',
+            categoryLabel: 'Category',
+            nextDateLabel: 'Next payment date',
+            endDateLabel: 'End date (optional)',
+            untilPrefix: 'until',
+            statusLabel: 'Status',
+            statusActive: 'Active',
+            statusActivePlural: 'Active',
+            statusPaused: 'Inactive',
+            statusInactive: 'Inactive',
+            statusInactivePlural: 'Inactive',
+            statusCancelled: 'Cancelled',
+            statusCancelledSingle: 'Cancelled',
+            noteLabel: 'Note (optional)',
+            noteShortLabel: 'Note',
+            notePh: 'e.g. Visa *1234',
+            addSubBtn: 'Add subscription',
+            budgetTitle: 'Monthly budget control',
+            budgetLimitLabel: 'Spending limit (₴)',
+            budgetThresholdLabel: 'Alert threshold (%)',
+            saveBudgetBtn: 'Save budget limit',
+            catTitle: 'Spending by category (month)',
+            noActiveSubs: 'No active subscriptions.',
+            upcomingTitle: 'Upcoming payments (next 7 days)',
+            noUpcoming: 'No payments scheduled in the next 7 days.',
+            allSubsTitle: 'All subscriptions',
+            allCatsOpt: 'All',
+            allStatusOpt: 'All',
+            paidTip: 'Tip: check "Paid" for your own tracking — it resets automatically on the next billing date.',
+            createGroupTitle: 'Create family / shared group',
+            groupNameLabel: 'Group name',
+            groupNamePh: 'Family, Spotify Friends, Team...',
+            descLabel: 'Description (optional)',
+            groupDescPh: 'Shared media and cloud subscriptions',
+            createGroupBtn: 'Create group',
+            joinGroupTitle: 'Join by invite code',
+            inviteCodeLabel: 'Group code',
+            inviteCodePh: 'AB12CD',
+            createSubmitBtn: 'Create',
+            joinSubmitBtn: 'Join',
+            joinGroupBtn: 'Join group',
+            inviteTip: 'Ask the group owner to copy the 6-character code from their group card.',
+            notifPrefsTitle: 'Notification preferences',
+            prefEmailTitle: 'Email notifications',
+            prefEmailSub: 'Send emails (locally to Mailpit)',
+            prefTgTitle: 'Telegram notifications',
+            prefTgSub: 'Instant alerts via bot',
+            prefPayTitle: 'Payment reminders',
+            prefPaySub: 'Notify before billing date',
+            prefLimTitle: 'Budget limit alerts',
+            prefLimSub: 'Notify when limit is exceeded',
+            daysBeforeLabel: 'Remind how many days before billing:',
+            day7: '7 days',
+            day3: '3 days',
+            day1: '1 day',
+            day0: 'Due date',
+            savePrefsBtn: 'Save preferences',
+            tgLinkTitle: 'Telegram bot linking',
+            tgLinkSub: 'Connect @SunSubNotifyBot to receive reminders directly in Telegram.',
+            getTgLinkBtn: 'Get link URL',
+            unlinkTgBtn: 'Unlink',
+            testMailpitTitle: 'Testing & Mail',
+            testMailpitSub: 'Send a test alert to all enabled channels or open Mailpit inbox.',
+            sendTestBtn: 'Send test',
+            openMailpitBtn: 'Open Mailpit (:8025) ↗',
+            notifHistoryTitle: 'Notification history',
+            refreshBtn: 'Refresh',
+            noNotifs: 'No notifications yet.',
+            editSubTitle: 'Edit subscription',
+            nameLabel: 'Title',
+            cancelBtn: 'Cancel',
+            saveChangesBtn: 'Save changes',
+            authRequiredToast: 'Please sign in to your account first',
+            tabProfile: 'Profile',
+            goToRegisterPrompt: 'Don\'t have an account?',
+            goToRegister: 'Register',
+            goToLoginPrompt: 'Already have an account?',
+            goToLogin: 'Log in',
+            adminRoleTitle: 'User role management',
+            targetUserUuidLabel: 'Target User UUID',
+            newRoleLabel: 'New role',
+            updateRoleBtn: 'Update role',
+            nextPaymentInline: 'Next payment:',
+            resumeBtn: 'Resume',
+            pauseBtn: 'Pause',
+            editBtnShort: 'Edit',
+            delBtnShort: 'Del',
+            emptySubsMsg: 'No subscriptions match this filter.',
+            noSubsYetMsg: 'You have not added any subscriptions yet.',
+            splitModeLabel: 'Split between members',
+            splitEqual: 'Equal',
+            splitPercent: 'Percentage (%)',
+            splitCurrency: 'By currency'
+        }
+    };
+
+    let currentLang = localStorage.getItem('sunsub_lang') || 'uk';
+
+    function applyLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('sunsub_lang', lang);
+        document.documentElement.lang = lang === 'en' ? 'en' : 'uk';
+        const langBtn = document.getElementById('langBtn');
+        if (langBtn) langBtn.innerText = lang === 'en' ? 'EN' : 'UA';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (i18n[lang] && i18n[lang][key]) {
+                el.innerText = i18n[lang][key];
+            }
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (i18n[lang] && i18n[lang][key]) {
+                el.setAttribute('placeholder', i18n[lang][key]);
+            }
+        });
+        if (typeof renderCategorySelects === 'function') renderCategorySelects();
+        const subsPanel = document.getElementById('tab-subs');
+        if (subsPanel && !subsPanel.classList.contains('hidden') && typeof refreshSubscriptionsView === 'function') {
+            refreshSubscriptionsView();
+        }
+    }
+
+    function toggleLang() {
+        applyLang(currentLang === 'uk' ? 'en' : 'uk');
+    }
+
+    function toast(msg, type = 'ok') {
+        const area = document.getElementById('toastArea');
+        const existing = Array.from(area.querySelectorAll('.toast')).find(
+            el => el.dataset.msg === msg && el.dataset.type === type
+        );
+        if (existing) return;
+
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.dataset.msg = msg;
+        el.dataset.type = type;
+        el.innerText = msg;
+        area.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => {
+            el.classList.remove('show');
+            setTimeout(() => el.remove(), 260);
+        }, 3800);
+    }
+
+    async function apiFetch(url, options = {}, retry = true) {
+        const headers = { ...(options.headers || {}) };
+        if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
+        if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+
+        const res = await fetch(url, { ...options, headers });
+
+        if (res.status === 401 && retry && refreshToken) {
+            const refRes = await fetch('/api/auth/refresh', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ refresh_token: refreshToken })
+            });
+            if (refRes.ok) {
+                const pair = await refRes.json();
+                accessToken = pair.access_token;
+                refreshToken = pair.refresh_token;
+                localStorage.setItem('sunsub_access_token', accessToken);
+                localStorage.setItem('sunsub_refresh_token', refreshToken);
+                return apiFetch(url, options, false);
+            } else {
+                clearAuth();
+            }
+        }
+        return res;
+    }
+
+    function showAuthMode(mode) {
+        if (mode === 'register') {
+            document.getElementById('loginCard').classList.add('hidden');
+            document.getElementById('registerCard').classList.remove('hidden');
+        } else {
+            document.getElementById('registerCard').classList.add('hidden');
+            document.getElementById('loginCard').classList.remove('hidden');
+        }
+    }
+
+    function enterAuthenticatedState(user) {
+        currentUser = user;
+        document.getElementById('profileRoleLabel').innerText = currentUser.role;
+        document.getElementById('profileFullName').innerText = currentUser.full_name;
+        document.getElementById('profileEmail').innerText = currentUser.email;
+        document.getElementById('profileUuid').innerText = currentUser.id;
+
+        if (currentUser.role === 'admin') {
+            document.getElementById('adminRoleCard').classList.remove('hidden');
+        } else {
+            document.getElementById('adminRoleCard').classList.add('hidden');
+        }
+
+        const navAuth = document.getElementById('navAuthTab');
+        navAuth.setAttribute('data-i18n', 'tabProfile');
+        navAuth.innerText = i18n[currentLang].tabProfile;
+        loadUserCategories();
+        renderCategorySelects();
+        restoreUserSubFilters();
+        document.getElementById('mainNav').classList.remove('hidden');
+        document.getElementById('authGate').classList.add('hidden');
+    }
+
+    function getUserFiltersKey() {
+        const uid = currentUser && (currentUser.id || currentUser.email);
+        return uid ? `sunsub_filters_${uid}` : null;
+    }
+
+    function getUserCategoriesKey() {
+        const uid = currentUser && (currentUser.id || currentUser.email);
+        return uid ? `sunsub_custom_categories_${uid}` : null;
+    }
+
+    function loadUserCategories() {
+        const key = getUserCategoriesKey();
+        if (!key) {
+            customCategories = [];
+            return;
+        }
+        try {
+            const raw = localStorage.getItem(key);
+            customCategories = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(customCategories)) customCategories = [];
+        } catch {
+            customCategories = [];
+        }
+    }
+
+    function saveUserSubFilters() {
+        const key = getUserFiltersKey();
+        if (!key) return;
+        localStorage.setItem(key, JSON.stringify({
+            sort: document.getElementById('sortSubs').value,
+            category: document.getElementById('filterCategory').value,
+            status: document.getElementById('filterStatus').value
+        }));
+    }
+
+    function restoreUserSubFilters() {
+        const sortEl = document.getElementById('sortSubs');
+        const catEl = document.getElementById('filterCategory');
+        const stEl = document.getElementById('filterStatus');
+        const key = getUserFiltersKey();
+        if (!key) return;
+        try {
+            const saved = JSON.parse(localStorage.getItem(key) || 'null');
+            if (!saved) {
+                sortEl.value = 'next_date_asc';
+                catEl.value = '';
+                stEl.value = '';
+                return;
+            }
+            if (saved.sort && [...sortEl.options].some(o => o.value === saved.sort)) sortEl.value = saved.sort;
+            if (saved.category !== undefined && [...catEl.options].some(o => o.value === saved.category)) catEl.value = saved.category;
+            if (saved.status !== undefined && [...stEl.options].some(o => o.value === saved.status)) stEl.value = saved.status;
+        } catch {}
+    }
+
+    function clearAuth() {
+        accessToken = '';
+        refreshToken = '';
+        currentUser = null;
+        customCategories = [];
+        localStorage.removeItem('sunsub_access_token');
+        localStorage.removeItem('sunsub_refresh_token');
+        document.getElementById('sortSubs').value = 'next_date_asc';
+        document.getElementById('filterCategory').value = '';
+        document.getElementById('filterStatus').value = '';
+        const navAuth = document.getElementById('navAuthTab');
+        navAuth.setAttribute('data-i18n', 'tabLogin');
+        navAuth.innerText = i18n[currentLang].tabLogin;
+        document.getElementById('mainNav').classList.add('hidden');
+        switchTab('tab-auth');
+    }
+
+    function switchTab(tabId) {
+        if (!accessToken && tabId !== 'tab-auth') {
+            tabId = 'tab-auth';
+        }
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+
+        const activeBtn = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        if (tabId === 'tab-auth' && !accessToken) {
+            document.getElementById('authGate').classList.remove('hidden');
+            showAuthMode('login');
+            return;
+        } else {
+            document.getElementById('authGate').classList.add('hidden');
+        }
+
+        document.getElementById(tabId).classList.remove('hidden');
+
+        if (tabId === 'tab-subs') refreshSubscriptionsView();
+        if (tabId === 'tab-sharing') loadGroups();
+        if (tabId === 'tab-notifs') { loadNotifPreferences(); loadNotifHistory(); }
+    }
+
+    function translateAuthError(detail, fallbackUk, fallbackEn) {
+        let msg = '';
+        if (Array.isArray(detail)) {
+            msg = detail.map(d => (d && typeof d === 'object') ? (d.msg || JSON.stringify(d)) : String(d)).join('; ');
+        } else if (detail && typeof detail === 'object') {
+            msg = detail.msg || detail.message || JSON.stringify(detail);
+        } else if (detail) {
+            msg = String(detail);
+        }
+        if (currentLang === 'en') return msg || fallbackEn;
+        if (!msg) return fallbackUk;
+        const low = msg.toLowerCase();
+        if (low.includes('too many login attempts')) return 'Забагато спроб входу. Спробуйте трохи пізніше.';
+        if (low.includes('invalid credentials')) return 'Невірний email або пароль.';
+        if (low.includes('already registered') || low.includes('already exists')) return 'Користувач із таким email вже існує.';
+        if (low.includes('valid email')) return 'Введіть коректну електронну пошту.';
+        if (low.includes('at least 8')) return 'Пароль має містити щонайменше 8 символів.';
+        if (low.includes('inactive')) return 'Акаунт деактивовано.';
+        if (low.includes('password')) return 'Пароль не відповідає вимогам безпеки (мінімум 8 символів).';
+        return msg;
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const full_name = document.getElementById('regName').value.trim();
+        const res = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ email, password, full_name })
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            toast(translateAuthError(err.detail, 'Помилка реєстрації', 'Registration failed'), 'err');
+            return;
+        }
+        const loginRes = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+        if (loginRes.ok) {
+            const data = await loginRes.json();
+            accessToken = data.access_token;
+            refreshToken = data.refresh_token || '';
+            localStorage.setItem('sunsub_access_token', accessToken);
+            localStorage.setItem('sunsub_refresh_token', refreshToken);
+            await loadProfile();
+            switchTab('tab-subs');
+        }
+    }
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const res = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+        if (res.ok) {
+            const data = await res.json();
+            accessToken = data.access_token;
+            refreshToken = data.refresh_token || '';
+            localStorage.setItem('sunsub_access_token', accessToken);
+            localStorage.setItem('sunsub_refresh_token', refreshToken);
+            await loadProfile();
+            switchTab('tab-subs');
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(translateAuthError(err.detail, 'Невірний email або пароль', 'Invalid email or password'), 'err');
+        }
+    }
+
+    async function handleLogout() {
+        if (accessToken) {
+            await apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+        }
+        clearAuth();
+    }
+
+    async function loadProfile() {
+        if (!accessToken) return;
+        const res = await apiFetch('/api/auth/me');
+        if (res.ok) {
+            enterAuthenticatedState(await res.json());
+            loadSummaryAndBudget();
+        } else {
+            clearAuth();
+        }
+    }
+
+    async function handleUpdateUserRole(e) {
+        e.preventDefault();
+        const uid = document.getElementById('roleTargetUuid').value.trim();
+        const role = document.getElementById('roleTargetValue').value;
+        const res = await apiFetch(`/api/auth/users/${uid}/role`, {
+            method: 'PATCH',
+            body: JSON.stringify({ role })
+        });
+        if (res.ok) {
+            toast('Роль користувача оновлено');
+            e.target.reset();
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Помилка оновлення ролі', 'err');
+        }
+    }
+
+    function copyMyUuid() {
+        if (!currentUser) return;
+        navigator.clipboard.writeText(currentUser.id);
+        toast('Ваш UUID скопійовано в буфер обміну');
+    }
+
+    const CURRENCY_SYMBOLS = { UAH: '₴', USD: '$', EUR: '€' };
+    let defaultCurrency = localStorage.getItem('sunsub_default_currency') || 'UAH';
+    let lastRates = { UAH: 1.0, USD: 41.5, EUR: 45.0 };
+
+    function convertCurrency(amount, fromCurr, toCurr, rates = lastRates) {
+        const fromRate = rates[fromCurr] || 1.0;
+        const toRate = rates[toCurr] || 1.0;
+        return Math.round((amount * fromRate / toRate) * 100) / 100;
+    }
+
+    function changeDefaultCurrency(curr) {
+        defaultCurrency = curr;
+        localStorage.setItem('sunsub_default_currency', curr);
+        const sel = document.getElementById('defaultCurrencySelect');
+        if (sel) sel.value = curr;
+        loadSummaryAndBudget();
+        if (!document.getElementById('tab-subs').classList.contains('hidden')) {
+            loadSubscriptions();
+        }
+    }
+
+    function formatRemainingTime(dateStr) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(dateStr + 'T00:00:00');
+        const diffDays = Math.round((target - today) / 86400000);
+
+        if (diffDays === 0) return currentLang === 'en' ? 'Due today' : 'Списання сьогодні';
+        if (diffDays < 0) {
+            const abs = Math.abs(diffDays);
+            return currentLang === 'en' ? `Overdue by ${abs} d.` : `Прострочено на ${abs} дн.`;
+        }
+        if (diffDays >= 60) {
+            const months = Math.round(diffDays / 30);
+            return currentLang === 'en' ? `In ${months} mo.` : `Через ${months} міс.`;
+        }
+        if (diffDays >= 14) {
+            const weeks = Math.round(diffDays / 7);
+            return currentLang === 'en' ? `In ${weeks} w.` : `Через ${weeks} тиж.`;
+        }
+        return currentLang === 'en' ? `In ${diffDays} d.` : `Через ${diffDays} дн.`;
+    }
+    let customCategories = [];
+
+    function saveCategories() {
+        const key = getUserCategoriesKey();
+        if (key) localStorage.setItem(key, JSON.stringify(customCategories));
+        renderCategorySelects();
+    }
+
+    function renderCategorySelects() {
+        const filterEl = document.getElementById('filterCategory');
+        const modalEl = document.getElementById('modalSubCategory');
+        const currentFilter = filterEl.value;
+        const currentModal = modalEl.value;
+
+        filterEl.innerHTML = `<option value="" data-i18n="allCatsOpt">${i18n[currentLang].allCatsOpt}</option>` +
+            customCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (customCategories.includes(currentFilter)) filterEl.value = currentFilter;
+
+        const noCatLabel = currentLang === 'en' ? 'No category' : 'Без категорії';
+        const createNewLabel = currentLang === 'en' ? '+ Create new category' : '+ Створити нову категорію';
+        const catOptionsHtml = `<option value="">${noCatLabel}</option>` +
+            customCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('') +
+            `<option value="__new__">${createNewLabel}</option>`;
+        modalEl.innerHTML = catOptionsHtml;
+        if (currentModal === '' || customCategories.includes(currentModal)) modalEl.value = currentModal;
+
+        const grpModalEl = document.getElementById('modalGroupSubCategory');
+        if (grpModalEl) {
+            const curGrpModal = grpModalEl.value;
+            grpModalEl.innerHTML = catOptionsHtml;
+            if (curGrpModal === '' || customCategories.includes(curGrpModal)) grpModalEl.value = curGrpModal;
+        }
+    }
+
+    function toggleGroupCustomPeriodRow() {
+        const val = document.getElementById('modalGroupSubPeriod').value;
+        document.getElementById('groupCustomPeriodRow').classList.toggle('hidden', val !== 'custom');
+    }
+
+    function toggleGroupNewCategoryRow() {
+        const val = document.getElementById('modalGroupSubCategory').value;
+        document.getElementById('groupNewCategoryRow').classList.toggle('hidden', val !== '__new__');
+    }
+
+    function addCategoryFromGroupModal() {
+        const inp = document.getElementById('modalGroupNewCatInput');
+        const val = inp.value.trim();
+        if (addCustomCategory(val)) {
+            document.getElementById('modalGroupSubCategory').value = val;
+            inp.value = '';
+            toggleGroupNewCategoryRow();
+        }
+    }
+
+    function addCustomCategory(name) {
+        const clean = name.trim();
+        if (!clean) return false;
+        if (!customCategories.includes(clean)) {
+            customCategories.push(clean);
+            saveCategories();
+        }
+        return true;
+    }
+
+    function toggleNewCategoryRow() {
+        const val = document.getElementById('modalSubCategory').value;
+        document.getElementById('newCategoryRow').classList.toggle('hidden', val !== '__new__');
+    }
+
+    function addCategoryFromModal() {
+        const inp = document.getElementById('modalNewCatInput');
+        const val = inp.value.trim();
+        if (addCustomCategory(val)) {
+            document.getElementById('modalSubCategory').value = val;
+            inp.value = '';
+            toggleNewCategoryRow();
+        }
+    }
+
+    function monthlyMultiplier(periodStr) {
+        if (!periodStr || periodStr === 'monthly') return 1.0;
+        if (periodStr === 'yearly') return 1.0 / 12.0;
+        if (periodStr === 'weekly') return 4.33;
+        if (periodStr.startsWith('custom:')) {
+            const [, nStr, unit] = periodStr.split(':');
+            const n = Math.max(parseFloat(nStr) || 1, 1);
+            if (unit === 'day') return 30.44 / n;
+            if (unit === 'week') return 4.33 / n;
+            if (unit === 'month') return 1.0 / n;
+            if (unit === 'year') return 1.0 / (12.0 * n);
+        }
+        return 1.0;
+    }
+
+    function formatPeriodLabel(periodStr) {
+        if (!periodStr || periodStr === 'monthly') return i18n[currentLang].periodMonthly;
+        if (periodStr === 'yearly') return i18n[currentLang].periodYearly;
+        if (periodStr === 'weekly') return i18n[currentLang].periodWeekly;
+        if (periodStr.startsWith('custom:')) {
+            const [, n, unit] = periodStr.split(':');
+            const unitsUk = { day: 'дн.', week: 'тиж.', month: 'міс.', year: 'р.' };
+            const unitsEn = { day: 'd.', week: 'w.', month: 'mo.', year: 'yr.' };
+            const u = currentLang === 'en' ? (unitsEn[unit] || unit) : (unitsUk[unit] || unit);
+            return currentLang === 'en' ? `Every ${n} ${u}` : `Кожні ${n} ${u}`;
+        }
+        return periodStr;
+    }
+
+    let lastTotalSubsCount = 0;
+
+    async function refreshSubscriptionsView() {
+        renderCategorySelects();
+        await Promise.all([loadSubscriptions(), loadSummaryAndBudget()]);
+    }
+
+    async function loadSummaryAndBudget() {
+        const sumRes = await apiFetch('/api/v1/subscriptions/analytics/summary');
+        if (!sumRes.ok) return;
+        const s = await sumRes.json();
+
+        if (s) {
+            lastTotalSubsCount = (s.active_subscriptions_count || 0) + (s.paused_subscriptions_count || 0);
+            lastRates = { ...lastRates, ...(s.currency_rates || {}) };
+            const sym = CURRENCY_SYMBOLS[defaultCurrency] || defaultCurrency;
+            const totalConverted = convertCurrency(s.total_monthly_spending_uah, 'UAH', defaultCurrency, lastRates);
+
+            const perMonthLbl = currentLang === 'en' ? '/ mo' : '/ міс';
+            document.getElementById('kpiTotalUah').innerText = `${totalConverted.toFixed(2)} ${sym} ${perMonthLbl}`;
+
+            const strip = document.getElementById('nbuRatesStrip');
+            const otherCurrencies = ['UAH', 'USD', 'EUR'].filter(c => c !== defaultCurrency);
+            strip.innerHTML = otherCurrencies.map(c => {
+                const fromR = lastRates[c] || 1.0;
+                const toR = lastRates[defaultCurrency] || 1.0;
+                const ratio = fromR / toR;
+                const formatted = ratio < 0.1 ? ratio.toFixed(4) : ratio.toFixed(2);
+                return `<span class="rate-pill">${c}: ${formatted} ${sym}</span>`;
+            }).join('');
+
+            const catBox = document.getElementById('categoryBreakdown');
+            const noCatLbl = currentLang === 'en' ? 'No category' : 'Без категорії';
+            const cats = Object.entries(s.spending_by_category || {})
+                .map(([cat, val]) => [cat || noCatLbl, convertCurrency(val, 'UAH', defaultCurrency, lastRates)])
+                .sort((a, b) => b[1] - a[1]);
+            if (cats.length === 0) {
+                catBox.innerHTML = `<span class="kpi-sub">${i18n[currentLang].noActiveSubs}</span>`;
+            } else {
+                const maxVal = Math.max(...cats.map(([, v]) => v), 1);
+                catBox.innerHTML = cats.map(([cat, val]) => `
+                    <div class="cat-bar-row">
+                        <div class="cat-bar-head"><span>${escapeHtml(cat)}</span><span>${val.toFixed(2)} ${sym}</span></div>
+                        <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${Math.round((val / maxVal) * 100)}%"></div></div>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    async function loadSubscriptions() {
+        const cat = document.getElementById('filterCategory').value;
+        const st = document.getElementById('filterStatus').value;
+        const sortBy = document.getElementById('sortSubs').value;
+        saveUserSubFilters();
+
+        const params = new URLSearchParams();
+        if (cat) params.set('category', cat);
+        if (st === 'active' || st === 'paused' || st === 'shared') params.set('status', st);
+        const res = await apiFetch(`/api/v1/subscriptions${params.toString() ? '?' + params : ''}`);
+        if (!res.ok) return;
+        let list = await res.json();
+        let catsAdded = false;
+        for (const s of list) {
+            const c = (s.category || '').trim();
+            if (c && !customCategories.includes(c)) {
+                customCategories.push(c);
+                catsAdded = true;
+            }
+        }
+        if (catsAdded) saveCategories();
+        if (st === 'paid') list = list.filter(s => s.is_paid_this_period);
+        if (st === 'unpaid') list = list.filter(s => !s.is_paid_this_period);
+
+        list.sort((a, b) => {
+            const aInactive = a.status !== 'active' ? 1 : 0;
+            const bInactive = b.status !== 'active' ? 1 : 0;
+            if (aInactive !== bInactive) return aInactive - bInactive;
+
+            if (sortBy === 'next_date_asc') return a.next_payment_date.localeCompare(b.next_payment_date);
+            if (sortBy === 'next_date_desc') return b.next_payment_date.localeCompare(a.next_payment_date);
+            if (sortBy === 'price_desc') return (b.price_uah || b.price) - (a.price_uah || a.price);
+            if (sortBy === 'price_asc') return (a.price_uah || a.price) - (b.price_uah || b.price);
+            if (sortBy === 'title_asc') return a.title.localeCompare(b.title);
+            return 0;
+        });
+
+        cachedSubscriptions = list;
+        const listEl = document.getElementById('subscriptionsList');
+
+        if (cachedSubscriptions.length === 0) {
+            const hasNoSubsAtAll = (lastTotalSubsCount === 0 && !cat && !st) || lastTotalSubsCount === 0;
+            listEl.innerHTML = `<div class="kpi-sub">${hasNoSubsAtAll ? i18n[currentLang].noSubsYetMsg : i18n[currentLang].emptySubsMsg}</div>`;
+            return;
+        }
+
+        const sym = CURRENCY_SYMBOLS[defaultCurrency] || defaultCurrency;
+
+        listEl.innerHTML = cachedSubscriptions.map(sub => {
+            const isPaused = sub.status === 'paused';
+            const convertedVal = convertCurrency(sub.price, sub.currency, defaultCurrency, lastRates);
+            const remainingLabel = formatRemainingTime(sub.next_payment_date);
+            const todayMidnight = new Date();
+            todayMidnight.setHours(0, 0, 0, 0);
+            const isOverdue = new Date(sub.next_payment_date + 'T00:00:00') < todayMidnight;
+            const [y, m, d] = sub.next_payment_date.split('-');
+            const formattedDate = (y && m && d) ? `${d}.${m}.${y}` : sub.next_payment_date;
+            let endDateMeta = '';
+            if (sub.end_date) {
+                const [ey, em, ed] = sub.end_date.split('-');
+                const fmtEnd = (ey && em && ed) ? `${ed}.${em}.${ey}` : sub.end_date;
+                endDateMeta = ` · ${i18n[currentLang].untilPrefix} ${fmtEnd}`;
+            }
+            const editLabel = currentLang === 'en' ? 'Edit' : 'Редагувати';
+            const delLabel = currentLang === 'en' ? 'Delete' : 'Видалити';
+            const canEditSub = !sub.is_shared || sub.group_role === 'owner' || sub.access_level === 'write';
+            const groupActionLabel = (sub.group_role === 'owner')
+                ? (currentLang === 'en' ? 'Manage shares' : 'Частки в групі')
+                : (currentLang === 'en' ? 'Open group' : 'Відкрити групу');
+
+            return `
+                <div class="sub-row ${isPaused ? 'paused' : ''} ${sub.is_shared ? 'shared' : ''}">
+                    <div class="sub-main">
+                        <div class="sub-title-line">
+                            <strong class="sub-title">${escapeHtml(sub.title)}</strong>
+                            <div class="sub-due-row">
+                                <span class="due-pill ${isOverdue ? 'overdue' : ''}">${remainingLabel} (${formattedDate})</span>
+                                <button type="button" class="sub-meta-toggle" onclick="toggleSubMeta(this)" aria-expanded="false" aria-label="Details">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="sub-meta-line">
+                            ${sub.is_shared && sub.group_name ? `<span class="shared-group-name">${escapeHtml(sub.group_name)}</span>` : ''}${formatPeriodLabel(sub.billing_period)}${endDateMeta}${sub.category ? ' · ' + escapeHtml(sub.category) : ''}${sub.description ? ' · ' + escapeHtml(sub.description) : ''}
+                        </div>
+                    </div>
+
+                    <div class="sub-right">
+                        <div class="sub-price-box">
+                            <div class="sub-price-main">${sub.price}${sub.is_shared && sub.total_price ? ` <span style="font-size:13px; color:var(--ink-muted); font-weight:700;">/ ${sub.total_price}</span>` : ''} ${sub.currency}</div>
+                            ${sub.currency !== defaultCurrency ? `<div class="sub-price-sub">≈ ${convertedVal.toFixed(2)} ${sym}</div>` : ''}
+                        </div>
+
+                        <label class="pay-box ${sub.is_paid_this_period ? 'paid' : ''}" title="${i18n[currentLang].paidBtnLabel}" aria-label="${i18n[currentLang].paidBtnLabel}">
+                            <input type="checkbox" ${sub.is_paid_this_period ? 'checked' : ''} onchange="toggleSubPaid('${sub.id}', this.checked, this)" />
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 13.5L9.5 18L19 7"/>
+                            </svg>
+                        </label>
+
+                        <div class="kebab-wrap">
+                            <button type="button" class="kebab-btn" onclick="toggleSubMenu(event, '${sub.id}')" aria-label="Actions">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="5.5" r="2.1"/>
+                                    <circle cx="12" cy="12" r="2.1"/>
+                                    <circle cx="12" cy="18.5" r="2.1"/>
+                                </svg>
+                            </button>
+                            <div class="kebab-menu" id="subMenu_${sub.id}">
+                                ${sub.is_shared ? `<button type="button" class="kebab-item" onclick="switchTab('tab-sharing'); closeAllSubMenus();">${groupActionLabel}</button>` : ''}
+                                ${canEditSub ? `
+                                    <button type="button" class="kebab-item" onclick="openEditModal('${sub.id}'); closeAllSubMenus();">${editLabel}</button>
+                                    ${isPaused
+                                        ? `<button type="button" class="kebab-item" onclick="changeSubStatus('${sub.id}', 'active'); closeAllSubMenus();">${i18n[currentLang].resumeBtn}</button>`
+                                        : `<button type="button" class="kebab-item" onclick="changeSubStatus('${sub.id}', 'paused'); closeAllSubMenus();">${i18n[currentLang].pauseBtn}</button>`
+                                    }
+                                    <button type="button" class="kebab-item danger" onclick="deleteSub('${sub.id}'); closeAllSubMenus();">${delLabel}</button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function toggleSubMeta(btn) {
+        const row = btn.closest('.sub-row');
+        if (!row) return;
+        const isOpen = row.classList.toggle('meta-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeAllSubMenus() {
+        document.querySelectorAll('.kebab-menu').forEach(m => m.classList.remove('open'));
+        document.querySelectorAll('.sub-row.menu-open, .group-card.menu-open').forEach(r => r.classList.remove('menu-open'));
+    }
+
+    function toggleSubMenu(e, id) {
+        e.stopPropagation();
+        const menu = document.getElementById(`subMenu_${id}`);
+        const row = menu.closest('.sub-row');
+        const groupCard = menu.closest('.group-card');
+        const wasClosed = !menu.classList.contains('open');
+        closeAllSubMenus();
+        if (wasClosed) {
+            menu.classList.add('open');
+            if (row) row.classList.add('menu-open');
+            if (groupCard) groupCard.classList.add('menu-open');
+        }
+    }
+
+    document.addEventListener('click', () => closeAllSubMenus());
+
+    function toggleCustomPeriodRow() {
+        const val = document.getElementById('modalSubPeriod').value;
+        document.getElementById('customPeriodRow').classList.toggle('hidden', val !== 'custom');
+    }
+
+    function openAddModal() {
+        renderCategorySelects();
+        document.getElementById('modalSubId').value = '';
+        document.getElementById('subModalTitle').innerText = i18n[currentLang].newSubTitle;
+        document.getElementById('modalSubTitle').value = '';
+        document.getElementById('modalSubPrice').value = '';
+        document.getElementById('modalSubCurrency').value = 'UAH';
+        document.getElementById('modalSubPeriod').value = 'monthly';
+        document.getElementById('modalSubStatus').value = 'active';
+        document.getElementById('modalSubCategory').value = '';
+        const todayLocal = new Date();
+        todayLocal.setMinutes(todayLocal.getMinutes() - todayLocal.getTimezoneOffset());
+        document.getElementById('modalSubDate').value = todayLocal.toISOString().slice(0, 10);
+        document.getElementById('modalSubEndDate').value = '';
+        document.getElementById('modalSubDesc').value = '';
+        document.getElementById('modalNewCatInput').value = '';
+        toggleCustomPeriodRow();
+        toggleNewCategoryRow();
+        document.getElementById('subModal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+        renderCategorySelects();
+        const sub = cachedSubscriptions.find(s => s.id === id);
+        if (!sub) return;
+        document.getElementById('modalSubId').value = sub.id;
+        document.getElementById('subModalTitle').innerText = i18n[currentLang].editSubTitle;
+        document.getElementById('modalSubTitle').value = sub.title;
+        document.getElementById('modalSubPrice').value = sub.price;
+        document.getElementById('modalSubCurrency').value = ['UAH', 'USD', 'EUR'].includes(sub.currency) ? sub.currency : 'UAH';
+
+        if (sub.billing_period && sub.billing_period.startsWith('custom:')) {
+            const [, n, unit] = sub.billing_period.split(':');
+            document.getElementById('modalSubPeriod').value = 'custom';
+            document.getElementById('modalCustomInterval').value = n || 3;
+            document.getElementById('modalCustomUnit').value = unit || 'day';
+        } else {
+            document.getElementById('modalSubPeriod').value = sub.billing_period || 'monthly';
+        }
+        toggleCustomPeriodRow();
+
+        const subCat = sub.category || '';
+        if (subCat && !customCategories.includes(subCat)) {
+            customCategories.push(subCat);
+            saveCategories();
+        }
+        document.getElementById('modalSubCategory').value = subCat;
+        document.getElementById('modalNewCatInput').value = '';
+        toggleNewCategoryRow();
+        document.getElementById('modalSubStatus').value = sub.status || 'active';
+        document.getElementById('modalSubDate').value = sub.next_payment_date;
+        document.getElementById('modalSubEndDate').value = sub.end_date || '';
+        document.getElementById('modalSubDesc').value = sub.description || '';
+        document.getElementById('subModal').classList.remove('hidden');
+    }
+
+    function closeSubModal() {
+        document.getElementById('subModal').classList.add('hidden');
+    }
+
+    async function handleSaveSubModal(e) {
+        e.preventDefault();
+        const id = document.getElementById('modalSubId').value;
+        const periodType = document.getElementById('modalSubPeriod').value;
+        const billingPeriod = periodType === 'custom'
+            ? `custom:${document.getElementById('modalCustomInterval').value || 1}:${document.getElementById('modalCustomUnit').value}`
+            : periodType;
+
+        let chosenCategory = document.getElementById('modalSubCategory').value;
+        if (chosenCategory === '__new__') {
+            const newCatName = document.getElementById('modalNewCatInput').value.trim();
+            if (!newCatName) {
+                toast(currentLang === 'en' ? 'Enter category name' : 'Введіть назву категорії', 'err');
+                return;
+            }
+            addCustomCategory(newCatName);
+            chosenCategory = newCatName;
+        }
+
+        const body = {
+            title: document.getElementById('modalSubTitle').value.trim(),
+            price: parseFloat(document.getElementById('modalSubPrice').value),
+            currency: document.getElementById('modalSubCurrency').value,
+            billing_period: billingPeriod,
+            category: chosenCategory,
+            next_payment_date: document.getElementById('modalSubDate').value,
+            end_date: document.getElementById('modalSubEndDate').value || null,
+            status: document.getElementById('modalSubStatus').value,
+            description: document.getElementById('modalSubDesc').value.trim() || null,
+            is_active: true
+        };
+
+        const url = id ? `/api/v1/subscriptions/${id}` : '/api/v1/subscriptions';
+        const method = id ? 'PUT' : 'POST';
+        const res = await apiFetch(url, { method, body: JSON.stringify(body) });
+        if (res.ok) {
+            closeSubModal();
+            refreshSubscriptionsView();
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Помилка збереження підписки', 'err');
+        }
+    }
+
+    async function toggleSubPaid(id, isPaid, inputEl) {
+        const box = inputEl ? inputEl.closest('.pay-box') : null;
+        if (box) box.classList.toggle('paid', isPaid);
+        const cached = cachedSubscriptions.find(x => x.id === id);
+        if (cached) cached.is_paid_this_period = isPaid;
+
+        const url = (cached && cached.is_shared && cached.group_id)
+            ? `/api/v1/groups/${cached.group_id}/subscriptions/${cached.shared_sub_id || id}/pay?is_paid=${isPaid}`
+            : `/api/v1/subscriptions/${id}/pay?is_paid=${isPaid}`;
+        const res = await apiFetch(url, { method: 'PATCH' });
+        if (!res.ok) {
+            if (box) box.classList.toggle('paid', !isPaid);
+            if (inputEl) inputEl.checked = !isPaid;
+            if (cached) cached.is_paid_this_period = !isPaid;
+        } else if (document.getElementById('filterStatus').value === 'paid' || document.getElementById('filterStatus').value === 'unpaid') {
+            loadSubscriptions();
+        }
+    }
+
+    async function changeSubStatus(id, newStatus) {
+        const res = await apiFetch(`/api/v1/subscriptions/${id}/status?new_status=${newStatus}`, { method: 'PATCH' });
+        if (res.ok) {
+            refreshSubscriptionsView();
+        }
+    }
+
+    async function deleteSub(id) {
+        const res = await apiFetch(`/api/v1/subscriptions/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+            refreshSubscriptionsView();
+        }
+    }
+
+    async function handleUpdateBudget(e) {
+        e.preventDefault();
+        const body = {
+            monthly_limit_uah: parseFloat(document.getElementById('budgetLimitInput').value),
+            alert_threshold_percent: parseFloat(document.getElementById('budgetThresholdInput').value)
+        };
+        const res = await apiFetch('/api/v1/subscriptions/budget', { method: 'PUT', body: JSON.stringify(body) });
+        if (res.ok) {
+            toast('Бюджет оновлено');
+            loadSummaryAndBudget();
+        }
+    }
+
+    const openGroupIds = new Set();
+
+    let cachedGroups = [];
+
+    function formatGroupRole(role) {
+        if (role === 'owner') return currentLang === 'en' ? 'Owner' : 'Власник';
+        if (role === 'editor') return currentLang === 'en' ? 'Can edit' : 'Читання та редагування';
+        return currentLang === 'en' ? 'View only' : 'Тільки читання';
+    }
+
+    function toggleGroupBody(groupId) {
+        const card = document.getElementById(`groupCard_${groupId}`);
+        const body = document.getElementById(`groupBody_${groupId}`);
+        const btn = document.getElementById(`groupToggleBtn_${groupId}`);
+        if (!card || !body || !btn) return;
+        const willCollapse = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', willCollapse);
+        btn.classList.toggle('collapsed', willCollapse);
+        card.classList.toggle('group-collapsed', willCollapse);
+        btn.setAttribute('aria-expanded', String(!willCollapse));
+        if (willCollapse) openGroupIds.delete(groupId);
+        else openGroupIds.add(groupId);
+    }
+
+    async function loadGroups() {
+        const res = await apiFetch('/api/v1/groups');
+        if (!res.ok) return;
+        const groups = await res.json();
+        cachedGroups = groups;
+        const container = document.getElementById('groupsContainer');
+
+        if (groups.length === 0) {
+            container.innerHTML = `<div class="card"><div class="kpi-sub">${currentLang === 'en' ? 'No shared groups yet. Create one or join with a code!' : 'У вас ще немає спільних груп. Створіть нову або приєднайтеся за кодом!'}</div></div>`;
+            return;
+        }
+
+        container.innerHTML = groups.map(g => {
+            const isOwner = currentUser && g.owner_id === currentUser.id;
+            const canEditGroup = isOwner || g.my_role === 'editor';
+            const myMember = currentUser ? g.members.find(m => m.user_id === currentUser.id) : null;
+            const isOpen = openGroupIds.has(g.id);
+            const sym = CURRENCY_SYMBOLS[defaultCurrency] || defaultCurrency;
+            const groupTotalConv = convertCurrency(Number(g.total_group_spending || 0), 'UAH', defaultCurrency, lastRates);
+            const myTotalUah = g.my_total_share_uah !== undefined
+                ? g.my_total_share_uah
+                : (myMember && myMember.calculated_share_uah !== undefined ? myMember.calculated_share_uah : 0);
+            const myTotalConv = convertCurrency(Number(myTotalUah), 'UAH', defaultCurrency, lastRates);
+
+            return `
+                <div class="group-card ${isOpen ? '' : 'group-collapsed'}" id="groupCard_${g.id}">
+                    <div class="card-header">
+                        <div>
+                            <div class="flex-row" style="gap:10px;">
+                                <button type="button" id="groupToggleBtn_${g.id}" class="collapse-btn ${isOpen ? '' : 'collapsed'}" onclick="toggleGroupBody('${g.id}')" aria-expanded="${isOpen}" aria-label="Toggle group">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                                <h3>${escapeHtml(g.name)}</h3>
+                                ${g.invite_code ? `<button type="button" class="badge badge-sand copy-code-pill" onclick="copyText('${g.invite_code}')" title="${currentLang === 'en' ? 'Click to copy code' : 'Натисніть, щоб скопіювати код'}">
+                                    <strong class="mono">${g.invite_code}</strong>
+                                </button>` : `<span class="badge badge-sand">${formatGroupRole(g.my_role)}</span>`}
+                            </div>
+                            ${g.description ? `<div class="kpi-sub mt-12">${escapeHtml(g.description)}</div>` : ''}
+                        </div>
+                        <div class="flex-row">
+                            <div class="sub-price-box" style="margin-right:4px;">
+                                <div class="sub-price-main">${myTotalConv.toFixed(2)} <span style="font-size:13px; color:var(--ink-muted); font-weight:700;">/ ${groupTotalConv.toFixed(2)}</span> ${sym}</div>
+                            </div>
+                            <div class="kebab-wrap">
+                                <button type="button" class="kebab-btn" onclick="toggleSubMenu(event, 'card_${g.id}')" aria-label="Group actions">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle cx="12" cy="5.5" r="2.1"/>
+                                        <circle cx="12" cy="12" r="2.1"/>
+                                        <circle cx="12" cy="18.5" r="2.1"/>
+                                    </svg>
+                                </button>
+                                <div class="kebab-menu" id="subMenu_card_${g.id}">
+                                    ${isOwner ? `
+                                        <button type="button" class="kebab-item" onclick="openEditGroupModal('${g.id}'); closeAllSubMenus();">${currentLang === 'en' ? 'Edit group' : 'Редагувати групу'}</button>
+                                        <button type="button" class="kebab-item danger" onclick="deleteGroup('${g.id}'); closeAllSubMenus();">${currentLang === 'en' ? 'Delete group' : 'Видалити групу'}</button>
+                                    ` : `
+                                        <button type="button" class="kebab-item danger" onclick="leaveGroup('${g.id}'); closeAllSubMenus();">${currentLang === 'en' ? 'Leave group' : 'Вийти з групи'}</button>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="${isOpen ? '' : 'hidden'}" id="groupBody_${g.id}">
+                        
+                        <div>
+                            <div class="flex-row" style="justify-content:space-between; margin-bottom:12px;">
+                                <h4>${currentLang === 'en' ? 'Subscriptions' : 'Спільні підписки'} (${g.shared_subscriptions.length})</h4>
+                                ${canEditGroup ? `<button type="button" class="btn btn-primary btn-sm" onclick="openGroupSubModal('${g.id}')">+ ${currentLang === 'en' ? 'Add subscription' : 'Додати підписку'}</button>` : ''}
+                            </div>
+                            ${g.shared_subscriptions.length === 0
+                                ? `<div class="kpi-sub">${currentLang === 'en' ? 'No subscriptions in this group yet.' : 'У групі поки немає підписок.'}</div>`
+                                : `<div class="sub-list">${g.shared_subscriptions.map(s => {
+                                    const canEditGroupSub = canEditGroup;
+                                    const isPausedSub = (s.status || 'active') === 'paused';
+                                    const paidList = Array.isArray(s.paid_user_ids) ? s.paid_user_ids : [];
+                                    const isPaidSub = s.is_paid_by_me !== undefined
+                                        ? s.is_paid_by_me
+                                        : (currentUser ? paidList.includes(String(currentUser.id)) : false);
+                                    const cur = s.currency || 'UAH';
+                                    const myShare = s.my_share !== undefined ? s.my_share : s.per_member_price_default;
+                                    const convertedVal = convertCurrency(myShare, cur, defaultCurrency, lastRates);
+                                    let dueHtml = '';
+                                    if (s.next_payment_date) {
+                                        const rem = formatRemainingTime(s.next_payment_date);
+                                        const todayMid = new Date();
+                                        todayMid.setHours(0, 0, 0, 0);
+                                        const isOver = new Date(s.next_payment_date + 'T00:00:00') < todayMid;
+                                        const [sy, sm, sd] = s.next_payment_date.split('-');
+                                        const fmtD = (sy && sm && sd) ? `${sd}.${sm}.${sy}` : s.next_payment_date;
+                                        dueHtml = `<span class="due-pill ${isOver ? 'overdue' : ''}">${rem} (${fmtD})</span>`;
+                                    }
+                                    let endMeta = '';
+                                    if (s.end_date) {
+                                        const [ey, em, ed] = s.end_date.split('-');
+                                        const fmtEnd = (ey && em && ed) ? `${ed}.${em}.${ey}` : s.end_date;
+                                        endMeta = ` · ${i18n[currentLang].untilPrefix} ${fmtEnd}`;
+                                    }
+                                    const editLbl = currentLang === 'en' ? 'Edit' : 'Редагувати';
+                                    const delLbl = currentLang === 'en' ? 'Delete' : 'Видалити';
+                                    return `
+                                    <div class="sub-row shared ${isPausedSub ? 'paused' : ''}">
+                                        <div class="sub-main">
+                                            <div class="sub-title-line">
+                                                <strong class="sub-title">${escapeHtml(s.subscription_title)}</strong>
+                                                <div class="sub-due-row">
+                                                    ${dueHtml}
+                                                    <button type="button" class="sub-meta-toggle" onclick="toggleSubMeta(this)" aria-expanded="false" aria-label="Details">
+                                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                                                            <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="sub-meta-line">${formatPeriodLabel(s.billing_period || 'monthly')}${endMeta}${s.category ? ' · ' + escapeHtml(s.category) : ''}${s.description ? ' · ' + escapeHtml(s.description) : ''}</div>
+                                        </div>
+                                        <div class="sub-right">
+                                            <div class="sub-price-box">
+                                                <div class="sub-price-main">${myShare} <span style="font-size:13px; color:var(--ink-muted); font-weight:700;">/ ${s.total_price}</span> ${cur}</div>
+                                                ${cur !== defaultCurrency ? `<div class="sub-price-sub">≈ ${convertedVal.toFixed(2)} ${sym}</div>` : ''}
+                                            </div>
+                                            <label class="pay-box ${isPaidSub ? 'paid' : ''}" title="${i18n[currentLang].paidBtnLabel}" aria-label="${i18n[currentLang].paidBtnLabel}">
+                                                <input type="checkbox" ${isPaidSub ? 'checked' : ''} onchange="toggleGroupSubPaid('${g.id}', '${s.id}', this.checked, this)" />
+                                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M5 13.5L9.5 18L19 7"/>
+                                                </svg>
+                                            </label>
+                                            ${canEditGroupSub ? `
+                                                <div class="kebab-wrap">
+                                                    <button type="button" class="kebab-btn" onclick="toggleSubMenu(event, 'grp_${s.id}')" aria-label="Actions">
+                                                        <svg viewBox="0 0 24 24">
+                                                            <circle cx="12" cy="5.5" r="2.1"/>
+                                                            <circle cx="12" cy="12" r="2.1"/>
+                                                            <circle cx="12" cy="18.5" r="2.1"/>
+                                                        </svg>
+                                                    </button>
+                                                    <div class="kebab-menu" id="subMenu_grp_${s.id}">
+                                                        <button type="button" class="kebab-item" onclick="openEditGroupSubModal('${g.id}', '${s.id}'); closeAllSubMenus();">${editLbl}</button>
+                                                        <button type="button" class="kebab-item danger" onclick="deleteGroupSub('${g.id}', '${s.id}'); closeAllSubMenus();">${delLbl}</button>
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `;}).join('')}</div>`
+                            }
+                        </div>
+
+                        
+                        <div class="mt-20">
+                            <h4 style="margin-bottom:8px;">${currentLang === 'en' ? 'Members' : 'Учасники'} (${g.members.length})</h4>
+                            <div class="flex-row" style="flex-wrap:wrap; gap:8px;">
+                                ${g.members.map(m => {
+                                    const canKick = isOwner && currentUser && m.user_id !== currentUser.id;
+                                    const nextRole = m.role === 'editor' ? 'viewer' : 'editor';
+                                    const nextRoleLabel = m.role === 'editor'
+                                        ? (currentLang === 'en' ? 'Make view-only' : 'Дозволити лише читання')
+                                        : (currentLang === 'en' ? 'Allow editing' : 'Дозволити редагування');
+                                    const memMenuId = `mem_${g.id}_${m.user_id}`;
+                                    return `
+                                    <div style="position:relative; display:inline-flex;">
+                                        <div ${canKick ? `class="member-kickable" onclick="toggleSubMenu(event, '${memMenuId}')"` : ''} style="min-height:34px; display:inline-flex; align-items:center; gap:8px; background:var(--bg-surface-alt); border:1.5px solid var(--border-subtle); border-radius:10px; padding:5px 12px; font-size:13px; font-weight:700;">
+                                            ${memberLabelHtml(m)}
+                                            <span class="${m.role === 'owner' ? 'owner-role-label' : 'member-role-label'}">${formatGroupRole(m.role)}</span>
+                                        </div>
+                                        ${canKick ? `
+                                            <div class="kebab-menu" id="subMenu_${memMenuId}" style="top:38px; left:0; right:auto; min-width:155px;">
+                                                <button type="button" class="kebab-item" onclick="changeMemberRole('${g.id}', '${m.user_id}', '${nextRole}'); closeAllSubMenus();">${nextRoleLabel}</button>
+                                                <button type="button" class="kebab-item danger" onclick="kickGroupMember('${g.id}', '${m.user_id}'); closeAllSubMenus();">${currentLang === 'en' ? 'Remove from group' : 'Видалити з групи'}</button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;}).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openCreateGroupModal() {
+        document.getElementById('modalGroupId').value = '';
+        document.getElementById('groupModalTitle').innerText = currentLang === 'en' ? 'Create shared group' : 'Створити спільну групу';
+        document.getElementById('groupModalSubmitBtn').innerText = i18n[currentLang].createSubmitBtn;
+        document.getElementById('modalGroupName').value = '';
+        document.getElementById('modalGroupDesc').value = '';
+        document.getElementById('groupModal').classList.remove('hidden');
+    }
+
+    function openEditGroupModal(groupId) {
+        const g = cachedGroups.find(x => x.id === groupId);
+        if (!g) return;
+        document.getElementById('modalGroupId').value = g.id;
+        document.getElementById('groupModalTitle').innerText = currentLang === 'en' ? 'Edit group' : 'Редагувати групу';
+        document.getElementById('groupModalSubmitBtn').innerText = i18n[currentLang].saveChangesBtn;
+        document.getElementById('modalGroupName').value = g.name || '';
+        document.getElementById('modalGroupDesc').value = g.description || '';
+        document.getElementById('groupModal').classList.remove('hidden');
+    }
+
+    function closeGroupModal() {
+        document.getElementById('groupModal').classList.add('hidden');
+    }
+
+    function openJoinGroupModal() {
+        document.getElementById('joinCodeInput').value = '';
+        document.getElementById('joinGroupModal').classList.remove('hidden');
+    }
+
+    function closeJoinGroupModal() {
+        document.getElementById('joinGroupModal').classList.add('hidden');
+    }
+
+    let editingGroupSubShares = {};
+
+    function renderGroupSubSplitInputs() {
+        const groupId = document.getElementById('modalGroupSubGroupId').value;
+        const mode = document.getElementById('modalGroupSubSplitMode').value;
+        const box = document.getElementById('groupSubSplitRows');
+        const g = cachedGroups.find(x => x.id === groupId);
+        if (!box || !g || mode === 'equal') {
+            if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+            return;
+        }
+        const subCur = document.getElementById('modalGroupSubCurrency').value || 'UAH';
+        box.classList.remove('hidden');
+        box.innerHTML = g.members.map(m => {
+            const raw = editingGroupSubShares[m.user_id];
+            const amtVal = (raw && typeof raw === 'object') ? (raw.amount ?? '') : (raw ?? '');
+            const curVal = (raw && typeof raw === 'object' && raw.currency) ? raw.currency : subCur;
+            return `
+            <div class="flex-row" style="justify-content:space-between; margin-bottom:8px;">
+                ${memberLabelHtml(m)}
+                <div class="flex-row" style="gap:6px;">
+                    <input type="number" step="0.01" min="0" class="group-split-input" data-uid="${m.user_id}" value="${amtVal}" placeholder="0" style="width:90px; margin-bottom:0; padding:5px 8px;" />
+                    ${mode === 'percent'
+                        ? `<span style="font-size:12.5px; font-weight:800; color:var(--ink-muted); min-width:24px;">%</span>`
+                        : `<select class="group-split-cur" data-uid="${m.user_id}" style="width:auto; margin-bottom:0; padding:5px 8px;">
+                            <option value="UAH" ${curVal === 'UAH' ? 'selected' : ''}>UAH</option>
+                            <option value="USD" ${curVal === 'USD' ? 'selected' : ''}>USD</option>
+                            <option value="EUR" ${curVal === 'EUR' ? 'selected' : ''}>EUR</option>
+                           </select>`
+                    }
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function openGroupSubModal(groupId) {
+        renderCategorySelects();
+        editingGroupSubShares = {};
+        document.getElementById('modalGroupSubGroupId').value = groupId;
+        document.getElementById('modalGroupSubId').value = '';
+        document.getElementById('groupSubModalTitle').innerText = currentLang === 'en' ? 'New subscription' : 'Нова підписка';
+        document.getElementById('modalGroupSubTitle').value = '';
+        document.getElementById('modalGroupSubPrice').value = '';
+        document.getElementById('modalGroupSubCurrency').value = 'UAH';
+        document.getElementById('modalGroupSubPeriod').value = 'monthly';
+        document.getElementById('modalGroupSubStatus').value = 'active';
+        document.getElementById('modalGroupSubCategory').value = '';
+        const todayGrpLocal = new Date();
+        todayGrpLocal.setMinutes(todayGrpLocal.getMinutes() - todayGrpLocal.getTimezoneOffset());
+        document.getElementById('modalGroupSubDate').value = todayGrpLocal.toISOString().slice(0, 10);
+        document.getElementById('modalGroupSubEndDate').value = '';
+        document.getElementById('modalGroupSubDesc').value = '';
+        document.getElementById('modalGroupNewCatInput').value = '';
+        document.getElementById('modalGroupSubSplitMode').value = 'equal';
+        toggleGroupCustomPeriodRow();
+        toggleGroupNewCategoryRow();
+        renderGroupSubSplitInputs();
+        document.getElementById('groupSubModal').classList.remove('hidden');
+    }
+
+    function openEditGroupSubModal(groupId, sharedSubId) {
+        renderCategorySelects();
+        const g = cachedGroups.find(x => x.id === groupId);
+        const s = g && g.shared_subscriptions.find(x => x.id === sharedSubId);
+        if (!s) return;
+        editingGroupSubShares = { ...(s.member_shares || {}) };
+        document.getElementById('modalGroupSubGroupId').value = groupId;
+        document.getElementById('modalGroupSubId').value = s.id;
+        document.getElementById('groupSubModalTitle').innerText = currentLang === 'en' ? 'Edit subscription' : 'Редагувати підписку';
+        document.getElementById('modalGroupSubTitle').value = s.subscription_title || '';
+        document.getElementById('modalGroupSubPrice').value = s.total_price ?? '';
+        document.getElementById('modalGroupSubCurrency').value = s.currency || 'UAH';
+
+        if (s.billing_period && s.billing_period.startsWith('custom:')) {
+            const [, n, unit] = s.billing_period.split(':');
+            document.getElementById('modalGroupSubPeriod').value = 'custom';
+            document.getElementById('modalGroupCustomInterval').value = n || 3;
+            document.getElementById('modalGroupCustomUnit').value = unit || 'day';
+        } else {
+            document.getElementById('modalGroupSubPeriod').value = s.billing_period || 'monthly';
+        }
+        toggleGroupCustomPeriodRow();
+
+        const cat = s.category !== undefined && s.category !== null ? s.category : '';
+        if (cat && !customCategories.includes(cat)) {
+            customCategories.push(cat);
+            saveCategories();
+        }
+        document.getElementById('modalGroupSubCategory').value = cat;
+        document.getElementById('modalGroupNewCatInput').value = '';
+        toggleGroupNewCategoryRow();
+
+        document.getElementById('modalGroupSubStatus').value = s.status || 'active';
+        document.getElementById('modalGroupSubDate').value = s.next_payment_date || '';
+        document.getElementById('modalGroupSubEndDate').value = s.end_date || '';
+        document.getElementById('modalGroupSubDesc').value = s.description || '';
+        document.getElementById('modalGroupSubSplitMode').value = s.split_mode || 'equal';
+        renderGroupSubSplitInputs();
+        document.getElementById('groupSubModal').classList.remove('hidden');
+    }
+
+    function closeGroupSubModal() {
+        document.getElementById('groupSubModal').classList.add('hidden');
+    }
+
+    async function handleSaveGroupModal(e) {
+        e.preventDefault();
+        const id = document.getElementById('modalGroupId').value;
+        const body = {
+            name: document.getElementById('modalGroupName').value.trim(),
+            description: document.getElementById('modalGroupDesc').value.trim() || null
+        };
+        const url = id ? `/api/v1/groups/${id}` : '/api/v1/groups';
+        const method = id ? 'PATCH' : 'POST';
+        const res = await apiFetch(url, { method, body: JSON.stringify(body) });
+        if (res.ok) {
+            toast(id ? 'Групу оновлено' : 'Групу створено!');
+            closeGroupModal();
+            loadGroups();
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Помилка збереження групи', 'err');
+        }
+    }
+
+    async function handleJoinGroup(e) {
+        e.preventDefault();
+        const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+        const res = await apiFetch('/api/v1/groups/join', {
+            method: 'POST',
+            body: JSON.stringify({ invite_code: code })
+        });
+        if (res.ok) {
+            toast('Ви приєдналися до групи!');
+            closeJoinGroupModal();
+            loadGroups();
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Невірний код запрошення', 'err');
+        }
+    }
+
+    async function toggleGroupPaid(groupId, isPaid) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}/pay?is_paid=${isPaid}`, { method: 'PATCH' });
+        if (res.ok) {
+            loadGroups();
+        }
+    }
+
+    async function promptCustomShare(groupId, userId, currentVal) {
+        const inputEl = document.getElementById(`shareInput_${groupId}_${userId}`);
+        if (!inputEl) return;
+        const raw = inputEl.value.trim();
+        const shareVal = raw === '' ? null : parseFloat(raw);
+        const res = await apiFetch(`/api/v1/groups/${groupId}/members/${userId}/share`, {
+            method: 'PATCH',
+            body: JSON.stringify({ custom_share_uah: shareVal })
+        });
+        if (res.ok) {
+            loadGroups();
+        } else {
+            toast('Не вдалося оновити частку', 'err');
+        }
+    }
+
+    async function toggleGroupSubPaid(groupId, sharedSubId, isPaid, inputEl) {
+        const box = inputEl ? inputEl.closest('.pay-box') : null;
+        if (box) box.classList.toggle('paid', isPaid);
+        const res = await apiFetch(`/api/v1/groups/${groupId}/subscriptions/${sharedSubId}/pay?is_paid=${isPaid}`, { method: 'PATCH' });
+        if (!res.ok) {
+            if (box) box.classList.toggle('paid', !isPaid);
+            if (inputEl) inputEl.checked = !isPaid;
+        }
+    }
+
+    async function handleSaveGroupSubModal(e) {
+        e.preventDefault();
+        const groupId = document.getElementById('modalGroupSubGroupId').value;
+        const sharedSubId = document.getElementById('modalGroupSubId').value;
+        const periodType = document.getElementById('modalGroupSubPeriod').value;
+        const billingPeriod = periodType === 'custom'
+            ? `custom:${document.getElementById('modalGroupCustomInterval').value || 1}:${document.getElementById('modalGroupCustomUnit').value}`
+            : periodType;
+
+        let chosenCategory = document.getElementById('modalGroupSubCategory').value;
+        if (chosenCategory === '__new__') {
+            const newCatName = document.getElementById('modalGroupNewCatInput').value.trim();
+            if (!newCatName) {
+                toast(currentLang === 'en' ? 'Enter category name' : 'Введіть назву категорії', 'err');
+                return;
+            }
+            addCustomCategory(newCatName);
+            chosenCategory = newCatName;
+        }
+
+        const totalPriceVal = parseFloat(document.getElementById('modalGroupSubPrice').value);
+        const subCurrencyVal = document.getElementById('modalGroupSubCurrency').value || 'UAH';
+        const splitMode = document.getElementById('modalGroupSubSplitMode').value;
+        const memberShares = {};
+        if (splitMode !== 'equal') {
+            let percentSum = 0;
+            let currencySum = 0;
+            document.querySelectorAll('#groupSubSplitRows .group-split-input').forEach(inp => {
+                const v = inp.value.trim();
+                const num = v === '' ? 0 : parseFloat(v);
+                const uid = inp.dataset.uid;
+                if (splitMode === 'currency') {
+                    const curSel = document.querySelector(`#groupSubSplitRows .group-split-cur[data-uid="${uid}"]`);
+                    const mCur = curSel ? curSel.value : subCurrencyVal;
+                    memberShares[uid] = { amount: num, currency: mCur };
+                    currencySum += convertCurrency(num, mCur, subCurrencyVal, lastRates);
+                } else {
+                    memberShares[uid] = num;
+                    percentSum += num;
+                }
+            });
+            if (splitMode === 'percent' && Math.abs(percentSum - 100) > 0.01) {
+                toast(currentLang === 'en' ? `Percentages must add up to 100% (currently ${percentSum.toFixed(1)}%)` : `Сума відсотків має дорівнювати 100% (зараз ${percentSum.toFixed(1)}%)`, 'err');
+                return;
+            }
+            if (splitMode === 'currency' && Math.abs(currencySum - totalPriceVal) > 0.05) {
+                toast(currentLang === 'en' ? `Member shares must equal ${totalPriceVal} ${subCurrencyVal}` : `Сума часток має дорівнювати ${totalPriceVal} ${subCurrencyVal} (зараз ${currencySum.toFixed(2)})`, 'err');
+                return;
+            }
+        }
+        const body = {
+            subscription_title: document.getElementById('modalGroupSubTitle').value.trim(),
+            total_price: totalPriceVal,
+            currency: subCurrencyVal,
+            billing_period: billingPeriod,
+            category: chosenCategory,
+            status: document.getElementById('modalGroupSubStatus').value,
+            next_payment_date: document.getElementById('modalGroupSubDate').value || null,
+            end_date: document.getElementById('modalGroupSubEndDate').value || null,
+            description: document.getElementById('modalGroupSubDesc').value.trim() || null,
+            split_mode: splitMode,
+            member_shares: splitMode === 'equal' ? null : memberShares
+        };
+        const url = sharedSubId
+            ? `/api/v1/groups/${groupId}/subscriptions/${sharedSubId}`
+            : `/api/v1/groups/${groupId}/subscriptions`;
+        const method = sharedSubId ? 'PATCH' : 'POST';
+        const payload = sharedSubId
+            ? body
+            : { ...body, subscription_id: crypto.randomUUID(), access_level: 'read' };
+        const res = await apiFetch(url, { method, body: JSON.stringify(payload) });
+        if (res.ok) {
+            toast(sharedSubId ? 'Підписку оновлено!' : 'Підписку додано до групи!');
+            closeGroupSubModal();
+            loadGroups();
+        } else if (res.status === 403) {
+            toast(currentLang === 'en' ? 'Your role in this group is read-only' : 'Ваша роль у групі — лише читання', 'err');
+        } else {
+            toast('Помилка збереження підписки', 'err');
+        }
+    }
+
+    async function changeMemberRole(groupId, targetUserId, role) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}/members/${targetUserId}/role`, {
+            method: 'PATCH',
+            body: JSON.stringify({ role })
+        });
+        if (res.ok) {
+            toast(currentLang === 'en' ? 'Role updated' : 'Роль учасника оновлено');
+            loadGroups();
+        } else {
+            toast(currentLang === 'en' ? 'Could not change role' : 'Не вдалося змінити роль', 'err');
+        }
+    }
+
+    async function kickGroupMember(groupId, targetUserId) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}/members/${targetUserId}`, { method: 'DELETE' });
+        if (res.ok) {
+            toast(currentLang === 'en' ? 'Member removed' : 'Учасника видалено з групи');
+            loadGroups();
+        } else {
+            toast(currentLang === 'en' ? 'Could not remove member' : 'Не вдалося видалити учасника', 'err');
+        }
+    }
+
+    async function leaveGroup(groupId) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}/leave`, { method: 'DELETE' });
+        if (res.ok) {
+            toast('Ви вийшли з групи');
+            loadGroups();
+        }
+    }
+
+    async function deleteGroupSub(groupId, sharedSubId) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}/subscriptions/${sharedSubId}`, { method: 'DELETE' });
+        if (res.ok) {
+            loadGroups();
+        } else {
+            toast('Недостатньо прав для видалення', 'err');
+        }
+    }
+
+    async function deleteGroup(groupId) {
+        const res = await apiFetch(`/api/v1/groups/${groupId}`, { method: 'DELETE' });
+        if (res.ok) {
+            loadGroups();
+        }
+    }
+
+    function renderDayChips() {
+        document.querySelectorAll('.day-chip').forEach(ch => {
+            const d = parseInt(ch.dataset.day, 10);
+            ch.classList.toggle('selected', selectedDaysBefore.includes(d));
+        });
+    }
+
+    function toggleDayChip(day) {
+        if (selectedDaysBefore.includes(day)) {
+            selectedDaysBefore = selectedDaysBefore.filter(d => d !== day);
+        } else {
+            selectedDaysBefore.push(day);
+        }
+        renderDayChips();
+    }
+
+    async function loadNotifPreferences() {
+        const res = await apiFetch('/api/v1/notifications/preferences');
+        if (!res.ok) return;
+        const p = await res.json();
+
+        document.getElementById('prefEmailEnabled').checked = p.email_enabled;
+        document.getElementById('prefTelegramEnabled').checked = p.telegram_enabled;
+        document.getElementById('prefNotifyPayments').checked = p.notify_payments;
+        document.getElementById('prefNotifyLimits').checked = p.notify_limits;
+        selectedDaysBefore = p.days_before || [3, 1];
+        renderDayChips();
+
+        const tgBadge = document.getElementById('tgStatusBadge');
+        const unlinkBtn = document.getElementById('tgUnlinkBtn');
+        if (p.telegram_linked) {
+            tgBadge.className = 'badge badge-ok';
+            tgBadge.innerText = `Прив'язано (${p.telegram_username || 'OK'})`;
+            unlinkBtn.classList.remove('hidden');
+        } else {
+            tgBadge.className = 'badge badge-warn';
+            tgBadge.innerText = 'Не прив\'язано';
+            unlinkBtn.classList.add('hidden');
+        }
+    }
+
+    async function handleSavePreferences() {
+        const body = {
+            email_enabled: document.getElementById('prefEmailEnabled').checked,
+            telegram_enabled: document.getElementById('prefTelegramEnabled').checked,
+            notify_payments: document.getElementById('prefNotifyPayments').checked,
+            notify_limits: document.getElementById('prefNotifyLimits').checked,
+            days_before: selectedDaysBefore
+        };
+        const res = await apiFetch('/api/v1/notifications/preferences', {
+            method: 'PUT',
+            body: JSON.stringify(body)
+        });
+        if (res.ok) {
+            toast('Налаштування сповіщень збережено!');
+            loadNotifPreferences();
+        } else {
+            toast('Помилка збереження налаштувань', 'err');
+        }
+    }
+
+    async function handleGenerateTgLink() {
+        const res = await apiFetch('/api/v1/notifications/telegram/link', { method: 'POST' });
+        const box = document.getElementById('tgDeepLinkResult');
+        if (res.ok) {
+            const data = await res.json();
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div style="background:var(--bg-accent-soft); padding:12px; border-radius:12px; border:1.5px solid var(--seafoam);">
+                    <div style="font-size:13px; font-weight:700; margin-bottom:8px;">Натисніть кнопку нижче та тисніть <strong>Start</strong> у Telegram:</div>
+                    <a href="${data.url}" target="_blank" class="btn btn-primary btn-sm">Відкрити @SunSubNotifyBot ↗</a>
+                </div>
+            `;
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Telegram-бот не налаштований на сервері', 'err');
+        }
+    }
+
+    async function handleUnlinkTg() {
+        const res = await apiFetch('/api/v1/notifications/telegram', { method: 'DELETE' });
+        if (res.ok) {
+            toast('Telegram відв\'язано');
+            document.getElementById('tgDeepLinkResult').classList.add('hidden');
+            loadNotifPreferences();
+        }
+    }
+
+    async function handleSendTestNotif() {
+        const res = await apiFetch('/api/v1/notifications/test', { method: 'POST' });
+        if (res.ok) {
+            toast('Тестове сповіщення поставлено в чергу!');
+            setTimeout(loadNotifHistory, 1000);
+        } else {
+            const err = await res.json().catch(() => ({}));
+            toast(err.detail || 'Увімкніть Email або прив\'яжіть Telegram', 'err');
+        }
+    }
+
+    async function loadNotifHistory() {
+        const res = await apiFetch('/api/v1/notifications/history?limit=50');
+        if (!res.ok) return;
+        const rows = await res.json();
+        const box = document.getElementById('notifHistoryList');
+        if (rows.length === 0) {
+            box.innerHTML = '<div class="kpi-sub">Історія сповіщень порожня.</div>';
+            return;
+        }
+        box.innerHTML = rows.map(n => `
+            <div class="sub-row">
+                <div>
+                    <div class="flex-row">
+                        <strong>${escapeHtml(n.title)}</strong>
+                        <span class="badge badge-aqua">${n.channel}</span>
+                        <span class="badge ${n.status === 'sent' ? 'badge-ok' : n.status === 'failed' ? 'badge-err' : 'badge-warn'}">${n.status}</span>
+                    </div>
+                    <div class="kpi-sub mt-12">${escapeHtml(n.body)}</div>
+                </div>
+                <div class="kpi-sub">${new Date(n.created_at).toLocaleString('uk-UA')}</div>
+            </div>
+        `).join('');
+    }
+
+    function copyText(txt) {
+        navigator.clipboard.writeText(txt);
+        toast(`Скопійовано: ${txt}`);
+    }
+
+    function memberLabelHtml(m) {
+        const email = escapeHtml(m.user_email || m.user_id || '');
+        const name = (m.user_name || '').trim();
+        if (!name) return `<span style="font-size:13px; font-weight:700;">${email}</span>`;
+        return `<span style="display:inline-flex; flex-direction:column; line-height:1.25;">
+            <span style="font-size:13px; font-weight:700;">${escapeHtml(name)}</span>
+            <span style="font-size:11.5px; font-weight:600; color:var(--ink-muted);">${email}</span>
+        </span>`;
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function toggleAllSubs() {
+        const body = document.getElementById('allSubsBody');
+        const btn = document.getElementById('toggleSubsBtn');
+        const card = document.getElementById('allSubsCard');
+        if (!body || !btn || !card) return;
+        const willCollapse = !body.classList.contains('hidden');
+        body.classList.toggle('hidden', willCollapse);
+        btn.classList.toggle('collapsed', willCollapse);
+        card.classList.toggle('subs-collapsed', willCollapse);
+        btn.setAttribute('aria-expanded', String(!willCollapse));
+    }
+
+    (async function boot() {
+        const curSel = document.getElementById('defaultCurrencySelect');
+        if (curSel) curSel.value = defaultCurrency;
+        renderCategorySelects();
+        applyLang(currentLang);
+        if (accessToken) {
+            await loadProfile();
+            if (accessToken) switchTab('tab-subs');
+        } else {
+            switchTab('tab-auth');
+        }
+    })();
+</script>
+</body>
+</html>

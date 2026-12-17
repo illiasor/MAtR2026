@@ -1,0 +1,211 @@
+networks:
+  sunsub-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+
+services:
+  # Infrastructure
+
+  postgres:
+    image: postgres:16.2
+    container_name: sunsub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sunsub_admin
+      POSTGRES_PASSWORD: change_me
+      POSTGRES_DB: sunsub_main
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init-databases.sh:/docker-entrypoint-initdb.d/init-databases.sh:ro
+    networks:
+      - sunsub-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sunsub_admin -d sunsub_main"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: sunsub-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - sunsub-net
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    container_name: sunsub-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"     # AMQP broker
+      - "15672:15672"   # Management Web UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - sunsub-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Services
+
+  # Сервіс користувачів та аутентифікації
+  auth-service:
+    build:
+      context: ./services/auth
+      dockerfile: Dockerfile
+    container_name: sunsub-service-auth
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://sunsub_admin:change_me@postgres:5432/sunsub_auth
+      REDIS_URL: redis://redis:6379/0
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      EVENTS_EXCHANGE: sub.events
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY is not set in .env}
+      JWT_ALGORITHM: HS256
+      SHARING_SERVICE_URL: http://sharing-service:8003
+      ACCESS_TOKEN_TTL_MINUTES: 60
+      REFRESH_TOKEN_TTL_DAYS: 14
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - sunsub-net
+
+  # Сервіс управління підписками
+  subscriptions-service:
+    build:
+      context: ./services/subscriptions
+      dockerfile: Dockerfile
+    container_name: sunsub-service-subscriptions
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: sunsub-service-subscriptions
+      PORT: 8002
+      DATABASE_URL: postgresql+asyncpg://sunsub_admin:change_me@postgres:5432/sunsub_subscriptions
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      EVENTS_EXCHANGE: sub.events
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY is not set in .env}
+      JWT_ALGORITHM: HS256
+      SHARING_SERVICE_URL: http://sharing-service:8003
+    ports:
+      - "8002:8002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - sunsub-net
+
+  # Сервіс спільного доступу до підписок
+  sharing-service:
+    build:
+      context: ./services/sharing
+      dockerfile: Dockerfile
+    container_name: sunsub-service-sharing
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: sunsub-service-sharing
+      PORT: 8003
+      DATABASE_URL: postgresql+asyncpg://sunsub_admin:change_me@postgres:5432/sunsub_sharing
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      EVENTS_EXCHANGE: sub.events
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY is not set in .env}
+      JWT_ALGORITHM: HS256
+      SHARING_SERVICE_URL: http://sharing-service:8003
+    ports:
+      - "8003:8003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - sunsub-net
+
+  # Сервіс сповіщень: Telegram + email
+  notifications-service:
+    build:
+      context: ./services/notifications
+      dockerfile: Dockerfile
+    container_name: sunsub-service-notifications
+    restart: unless-stopped
+    environment:
+      SERVICE_NAME: sunsub-service-notifications
+      PORT: 8004
+      DATABASE_URL: postgresql+asyncpg://sunsub_admin:change_me@postgres:5432/sunsub_notifications
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      EVENTS_EXCHANGE: sub.events
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY is not set in .env}
+      JWT_ALGORITHM: HS256
+      SHARING_SERVICE_URL: http://sharing-service:8003
+      TIMEZONE: Europe/Kyiv
+      NOTIFY_HOUR: 0
+      SCHEDULER_INTERVAL_SECONDS: 30
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-SunSub <no-reply@sunsub.local>}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+    ports:
+      - "8004:8004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - sunsub-net
+
+  # Dev-пошта: перехоплює листи, UI на http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: sunsub-mailpit
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - sunsub-net
+
+  # Єдиний веб-інтерфейс + Nginx reverse proxy на http://localhost:3000
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sunsub-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - auth-service
+      - subscriptions-service
+      - sharing-service
+      - notifications-service
+    networks:
+      - sunsub-net
